@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LINKSIDE — 沈黙を笑顔にする対面型アイスブレイカー</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --surface-alt: #fff4e8;
+      --text: #22262e;
+      --muted: #646c7a;
+      --border: #eadfd2;
+      --a-color: #2563eb;
+      --a-bg: #eff6ff;
+      --b-color: #e11d48;
+      --b-bg: #fff1f2;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --match: #059669;
+      --match-bg: #ecfdf5;
+      --rescue: #ea580c;
+      --shadow: 0 6px 20px rgba(34, 38, 46, 0.07);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+      padding-bottom: 92px;
+    }
+
+    .app {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px 28px;
+    }
+
+    /* ヘッダー */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-no-reg {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--accent-dark);
+      border: 1px solid #fcd34d;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .btn-home-mini {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 共通カード */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .section-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    /* ホームメニュー */
+    .hero-banner {
+      background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .hero-banner p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-card:active {
+      transform: scale(0.98);
+    }
+
+    .menu-card:hover {
+      border-color: var(--accent);
+    }
+
+    .menu-icon {
+      font-size: 1.6rem;
+    }
+
+    .menu-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .menu-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .privacy-note {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* 2人同時／交互エリア */
+    .players-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .players-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 14px;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .player-panel.a {
+      border-color: #bfdbfe;
+      background: linear-gradient(180deg, var(--a-bg) 0%, #ffffff 34%);
+    }
+
+    .player-panel.b {
+      border-color: #fecdd3;
+      background: linear-gradient(180deg, var(--b-bg) 0%, #ffffff 34%);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .player-tag {
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .player-panel.a .player-tag {
+      background: #dbeafe;
+      color: var(--a-color);
+    }
+
+    .player-panel.b .player-tag {
+      background: #ffe4e6;
+      color: var(--b-color);
+    }
+
+    .turn-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: var(--accent-dark);
+    }
+
+    .turn-pill.done {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      min-height: 54px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .player-panel.a .choice-btn.selected {
+      background: var(--a-color);
+      border-color: var(--a-color);
+      color: #ffffff;
+    }
+
+    .player-panel.b .choice-btn.selected {
+      background: var(--b-color);
+      border-color: var(--b-color);
+      color: #ffffff;
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* カテゴリピル */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* 結果・アクションボタン */
+    .primary-btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+    }
+
+    .primary-btn:disabled {
+      background: #cbd5e1;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .secondary-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .result-box {
+      background: var(--match-bg);
+      border: 2px solid #a7f3d0;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .result-box.warm {
+      background: var(--surface-alt);
+      border-color: #fcd34d;
+    }
+
+    .match-badge {
+      display: inline-block;
+      background: var(--match);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .topic-quote {
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin: 10px 0 0;
+    }
+
+    /* 音声セクション */
+    .timer-display {
+      font-size: 2.2rem;
+      font-weight: 800;
+      text-align: center;
+      color: var(--rescue);
+      margin: 8px 0;
+    }
+
+    .transcript-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      min-height: 54px;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    /* 下部固定ナビ＋レスキューボタン */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      z-index: 50;
+    }
+
+    .bottom-nav-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-item {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-item.active {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-rescue {
+      background: linear-gradient(135deg, #f97316 0%, #dc2626 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 8px 4px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* レスキューモーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .rescue-question {
+      font-size: 1.12rem;
+      font-weight: 800;
+      background: var(--surface-alt);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand-title">
+          <span>🤝 LINKSIDE</span>
+          <span class="badge-no-reg">登録不要・1台でOK</span>
+        </div>
+        <div class="brand-sub">沈黙を笑顔にする対面型アイスブレイカー</div>
+      </div>
+      <button type="button" class="btn-home-mini" onclick="switchView('home')">ホーム</button>
+    </header>
+
+    <!-- ホーム画面 -->
+    <section id="view-home">
+      <div class="hero-banner">
+        <h1>1台の画面を2人で覗き込むだけ。</h1>
+        <p>キーボード入力なし・タップ中心で、初対面の緊張や気まずさをふわりと和らげます。</p>
+      </div>
+
+      <div class="menu-grid">
+        <button type="button" class="menu-card" onclick="switchView('common')">
+          <span class="menu-icon">✨</span>
+          <span class="menu-name">共通点分析</span>
+          <span class="menu-text">好きなものを交互にタップして共通点と話題を発見</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchView('voice')">
+          <span class="menu-icon">🎙️</span>
+          <span class="menu-name">音声から話題生成</span>
+          <span class="menu-text">10秒・30秒の会話から次のトークテーマを提案</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchView('game')">
+          <span class="menu-icon">⚡</span>
+          <span class="menu-name">30秒ミニゲーム</span>
+          <span class="menu-text">究極の二択・連想お題・ミニクイズで一気に盛り上げ</span>
+        </button>
+
+        <button type="button" class="menu-card" onclick="switchView('quiz')">
+          <span class="menu-icon">🔮</span>
+          <span class="menu-name">ふたりでタイプ診断</span>
+          <span class="menu-text">同時に質問に答えてお互いの意外な一面をチェック</span>
+        </button>
+      </div>
+
+      <div class="privacy-note">
+        🔒 <strong>安心設計：</strong>入力や選択はすべてお使いのブラウザ内だけで処理され、外部サーバーへ保存しません。音声機能を使う場合も録音データを保存しない設計です。
+      </div>
+    </section>
+
+    <!-- 1. 共通点分析 -->
+    <section id="view-common" class="hidden">
+      <div class="card">
+        <h2 class="section-title">✨ AIによる共通点分析</h2>
+        <p class="section-desc">カテゴリを選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。</p>
+        <div id="common-categories" class="pill-row"></div>
+      </div>
+
+      <div class="players-row">
+        <div class="player-panel a">
+          <div class="player-header">
+            <span class="player-tag">Aさん</span>
+            <span id="turn-a" class="turn-pill">選択中 (0/2)</span>
+          </div>
+          <div id="choices-a" class="choices-grid"></div>
+        </div>
+
+        <div class="player-panel b">
+          <div class="player-header">
+            <span class="player-tag">Bさん</span>
+            <span id="turn-b" class="turn-pill">選択中 (0/2)</span>
+          </div>
+          <div id="choices-b" class="choices-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <button id="btn-analyze-common" type="button" class="primary-btn" disabled onclick="analyzeCommon()">
+          共通点＆トークテーマを見る
+        </button>
+        <div class="btn-row">
+          <button type="button" class="secondary-btn" onclick="resetCommon()">選び直す</button>
+          <button type="button" class="secondary-btn" onclick="openRescue()">🆘 話題に困ったら</button>
+        </div>
+        <div id="common-result"></div>
+      </div>
+    </section>
+
+    <!-- 2. 音声からのトークテーマ生成 -->
+    <section id="view-voice" class="hidden">
+      <div class="card">
+        <h2 class="section-title">🎙️ 音声からトークテーマ生成</h2>
+        <p class="section-desc">秒数を選んで話しかけるか、マイクが使えない環境では「デモ会話で試す」を押してみてください。</p>
+
+        <div class="pill-row">
+          <button id="dur-10" type="button" class="pill-btn active" onclick="setVoiceDuration(10)">10秒モード</button>
+          <button id="dur-30" type="button" class="pill-btn" onclick="setVoiceDuration(30)">30秒モード</button>
+        </div>
+
+        <div id="voice-timer" class="timer-display">10秒</div>
+
+        <div class="btn-row">
+          <button id="btn-voice-start" type="button" class="primary-btn" style="flex:1" onclick="startVoiceSession()">
+            マイクで聞く（デモ自動フォールバック対応）
+          </button>
+          <button type="button" class="secondary-btn" onclick="runVoiceDemo()">デモ会話で試す</button>
+        </div>
+
+        <div id="voice-status" class="section-desc" style="margin-top:10px; margin-bottom:0;">待機中</div>
+        <div id="voice-transcript" class="transcript-box">ここに拾った言葉や会話メモが表示されます。</div>
+        <div id="voice-result"></div>
+      </div>
+    </section>
+
+    <!-- 3. 30秒ミニゲーム -->
+    <section id="view-game" class="hidden">
+      <div class="card">
+        <h2 class="section-title">⚡ 30秒ミニゲーム</h2>
+        <p class="section-desc">30秒カウントダウン中にAさん・Bさんがタップして遊びましょう！</p>
+
+        <div class="pill-row">
+          <button type="button" class="pill-btn active" onclick="selectGameType('choice', this)">究極の二択</button>
+          <button type="button" class="pill-btn" onclick="selectGameType('quiz', this)">10秒ミニクイズ</button>
+          <button type="button" class="pill-btn" onclick="selectGameType('word', this)">連想お題</button>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+          <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 30s</div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="secondary-btn" onclick="startGameTimer()">30秒スタート</button>
+            <button type="button" class="secondary-btn" onclick="nextGameRound()">次のお題へ</button>
+          </div>
+        </div>
+
+        <div id="game-stage"></div>
+      </div>
+    </section>
+
+    <!-- 4. ふたりでタイプ診断 -->
+    <section id="view-quiz" class="hidden">
+      <div class="card">
+        <h2 class="section-title">🔮 ふたりでタイプ診断</h2>
+        <p class="section-desc">4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。</p>
+        <div id="quiz-container"></div>
+        <button id="btn-quiz-result" type="button" class="primary-btn" style="margin-top:14px;" disabled onclick="showQuizResult()">
+          ふたりの診断結果を見る
+        </button>
+        <div id="quiz-result"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- レスキューモーダル -->
+  <div id="rescue-modal" class="modal-backdrop" onclick="closeRescueOnBackdrop(event)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:1.05rem; color:var(--rescue);">🆘 レスキュー話題ボタン</strong>
+        <button type="button" class="secondary-btn" style="min-height:34px; padding:4px 10px;" onclick="closeRescue()">閉じる</button>
+      </div>
+      <p class="section-desc" style="margin-top:6px;">会話が途切れたら、そのまま声に出して聞いてみてください！</p>
+      <div id="rescue-text" class="rescue-question"></div>
+      <div class="btn-row">
+        <button type="button" class="primary-btn" style="flex:1" onclick="drawRescueTopic()">別の質問を引く</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 下部ナビゲーション -->
+  <nav class="bottom-nav" aria-label="メインナビゲーション">
+    <div class="bottom-nav-inner">
+      <button id="nav-common" type="button" class="nav-item" onclick="switchView('common')">
+        <span>✨</span>
+        <span>共通点</span>
+      </button>
+      <button id="nav-voice" type="button" class="nav-item" onclick="switchView('voice')">
+        <span>🎙️</span>
+        <span>音声話題</span>
+      </button>
+      <button type="button" class="nav-rescue" onclick="openRescue()">
+        <span>🆘</span>
+        <span>レスキュー</span>
+      </button>
+      <button id="nav-game" type="button" class="nav-item" onclick="switchView('game')">
+        <span>⚡</span>
+        <span>ミニゲーム</span>
+      </button>
+      <button id="nav-quiz" type="button" class="nav-item" onclick="switchView('quiz')">
+        <span>🔮</span>
+        <span>タイプ診断</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* =========================
+       データ定義（ここを編集してカスタマイズ可能）
+       ========================= */
+    const CATEGORIES = {
+      food: {
+        label: "🍜 食べ物・カフェ",
+        items: [
+          { id: "ramen", label: "🍜 ラーメン", tag: "麺類好き" },
+          { id: "cafe", label: "☕ カフェ巡り", tag: "まったり派" },
+          { id: "sweet", label: "🍰 甘いもの", tag: "スイーツ好き" },
+          { id: "spicy", label: "🌶️ 辛いもの", tag: "刺激好き" },
+          { id: "sushi", label: "🍣 お寿司・和食", tag: "定番好き" },
+          { id: "bread", label: "🥐 パン・モーニング", tag: "朝活・ベーカリー" }
+        ],
+        pairTopics: {
+          "ramen+cafe": "ガッツリ系とカフェ巡りのギャップが面白いですね！「最近見つけた一番おいしいお店はどこですか？」と聞いてみてください。",
+          "sweet+spicy": "甘党と辛党のミックス！「辛いものを食べたあとに甘いもので締める派ですか？」と聞いて盛り上がってみましょう。"
+        },
+        defaultTopic: "「最近食べて一番テンションが上がったものは何ですか？」と聞いてみてください！"
+      },
+      holiday: {
+        label: "🌿 休日の過ごし方",
+        items: [
+          { id: "sleep", label: "🛌 昼まで寝る・家", tag: "充電重視" },
+          { id: "drive", label: "🚗 ドライブ・散歩", tag: "おでかけ派" },
+          { id: "movie", label: "🎬 映画・動画", tag: "インドア鑑賞" },
+          { id: "shop", label: "🛍️ 買い物・街歩き", tag: "トレンド探索" },
+          { id: "game", label: "🎮 ゲーム・読書", tag: "没頭タイプ" },
+          { id: "nature", label: "⛰️ 自然・温泉", tag: "リフレッシュ派" }
+        ],
+        defaultTopic: "「次の休みが丸一日あったら、朝起きて最初に何をしたいですか？」と聞いてみてください！"
+      },
+      culture: {
+        label: "🎧 音楽・エンタメ",
+        items: [
+          { id: "jpop", label: "🎵 J-POP・バンド", tag: "邦楽好き" },
+          { id: "anime", label: "✨ アニメ・漫画", tag: "ストーリー好き" },
+          { id: "radio", label: "📻 ラジオ・ポッドキャスト", tag: "声・トーク好き" },
+          { id: "photo", label: "📷 写真・カメラ", tag: "切り取り上手" },
+          { id: "live", label: "🎤 ライブ・フェス", tag: "熱量高め" },
+          { id: "retro", label: "📼 レトロ・昔の曲", tag: "エモい感性" }
+        ],
+        defaultTopic: "「移動中や作業中によく聴く曲や作品があれば、1つ教えてください！」と聞いてみてください！"
+      }
+    };
+
+    const VOICE_TOPICS = [
+      {
+        keywords: ["学校", "授業", "テスト", "部活", "先生", "課題"],
+        mood: "学園・日常トーク",
+        topic: "「今の時期、一番楽しみなイベントやちょっとした息抜きは何ですか？」"
+      },
+      {
+        keywords: ["旅行", "駅", "電車", "バス", "どこ", "行く", "休み"],
+        mood: "おでかけ・旅トーク",
+        topic: "「日帰りでふらっと行くなら、海・山・街のどこが一番気になりますか？」"
+      },
+      {
+        keywords: ["食べ", "ご飯", "ランチ", "飲み", "好き", "おいしい", "甘い"],
+        mood: "グルメ・好みトーク",
+        topic: "「コンビニや自販機で見つけるとつい買ってしまう定番アイテムはありますか？」"
+      }
+    ];
+
+    const VOICE_DEMOS = [
+      "「最近さ、休みの日にふらっとカフェとか行く？」「行く行く！甘いものつい頼んじゃうんだよね」",
+      "「次の連休どこか行きたい場所ある？」「日帰りでもいいから自然とか景色がきれいなところ行きたいな」",
+      "「テストとか課題終わったあとの解放感すごいよね」「わかる、一気に好きな動画とか見たくなる」"
+    ];
+
+    const GAMES = {
+      choice: [
+        {
+          prompt: "究極の二択！どっちを選ぶ？",
+          a: "一生「夏」だけ",
+          b: "一生「冬」だけ",
+          follow: "理由を10秒ずつ言い合ってみましょう！"
+        },
+        {
+          prompt: "究極の二択！どっちを選ぶ？",
+          a: "毎朝パン派",
+          b: "毎朝ごはん派",
+          follow: "お気に入りの具やトッピングも教えてみてください！"
+        },
+        {
+          prompt: "究極の二択！どっちを選ぶ？",
+          a: "タイムマシンで過去へ",
+          b: "タイムマシンで未来へ",
+          follow: "「もし行けたら何を見たい？」と質問してみましょう！"
+        }
+      ],
+      quiz: [
+        {
