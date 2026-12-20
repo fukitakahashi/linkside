@@ -308,11 +308,6 @@
       color: #ffffff;
     }
 
-    .choice-btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
     /* カテゴリピル */
     .pill-row {
       display: flex;
@@ -553,7 +548,7 @@
         <button type="button" class="menu-card" onclick="switchView('common')">
           <span class="menu-icon">✨</span>
           <span class="menu-name">共通点分析</span>
-          <span class="menu-text">好きなものを交互にタップして共通点と話題を発見</span>
+          <span class="menu-text">10種類のテーマから好きなものをタップして共通点を発見</span>
         </button>
 
         <button type="button" class="menu-card" onclick="switchView('voice')">
@@ -564,8 +559,8 @@
 
         <button type="button" class="menu-card" onclick="switchView('game')">
           <span class="menu-icon">⚡</span>
-          <span class="menu-name">30秒ミニゲーム</span>
-          <span class="menu-text">究極の二択・連想お題・ミニクイズで一気に盛り上げ</span>
+          <span class="menu-name">ミニゲーム（自動タイマー）</span>
+          <span class="menu-text">開くと自動でタイマー始動！究極の二択・10秒クイズ・連想お題</span>
         </button>
 
         <button type="button" class="menu-card" onclick="switchView('quiz')">
@@ -583,8 +578,8 @@
     <!-- 1. 共通点分析 -->
     <section id="view-common" class="hidden">
       <div class="card">
-        <h2 class="section-title">✨ AIによる共通点分析</h2>
-        <p class="section-desc">カテゴリを選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。</p>
+        <h2 class="section-title">✨ AIによる共通点分析（全10種類）</h2>
+        <p class="section-desc">10種類のテーマから選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。</p>
         <div id="common-categories" class="pill-row"></div>
       </div>
 
@@ -644,22 +639,22 @@
       </div>
     </section>
 
-    <!-- 3. 30秒ミニゲーム -->
+    <!-- 3. ミニゲーム（自動スタート対応） -->
     <section id="view-game" class="hidden">
       <div class="card">
-        <h2 class="section-title">⚡ 30秒ミニゲーム</h2>
-        <p class="section-desc">30秒カウントダウン中にAさん・Bさんがタップして遊びましょう！</p>
+        <h2 class="section-title">⚡ ミニゲーム</h2>
+        <p class="section-desc">画面を開いたりお題を変えたりすると、タイマーが自動でスタートします！</p>
 
         <div class="pill-row">
-          <button type="button" class="pill-btn active" onclick="selectGameType('choice', this)">究極の二択</button>
-          <button type="button" class="pill-btn" onclick="selectGameType('quiz', this)">10秒ミニクイズ</button>
-          <button type="button" class="pill-btn" onclick="selectGameType('word', this)">連想お題</button>
+          <button type="button" class="pill-btn active" onclick="selectGameType('choice', this)">究極の二択（30秒）</button>
+          <button type="button" class="pill-btn" onclick="selectGameType('quiz', this)">10秒ミニクイズ（10秒）</button>
+          <button type="button" class="pill-btn" onclick="selectGameType('word', this)">連想お題（30秒）</button>
         </div>
 
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
-          <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 30s</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+          <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 10s</div>
           <div class="btn-row" style="margin-top:0;">
-            <button type="button" class="secondary-btn" onclick="startGameTimer()">30秒スタート</button>
+            <button type="button" class="secondary-btn" onclick="startGameTimer()">リスタート</button>
             <button type="button" class="secondary-btn" onclick="nextGameRound()">次のお題へ</button>
           </div>
         </div>
@@ -672,10 +667,10 @@
     <section id="view-quiz" class="hidden">
       <div class="card">
         <h2 class="section-title">🔮 ふたりでタイプ診断</h2>
-        <p class="section-desc">4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。</p>
+        <p class="section-desc">4つの質問に2人で同時にタップ！結果表示と同時に30秒フリートークタイマーが自動スタートします。</p>
         <div id="quiz-container"></div>
         <button id="btn-quiz-result" type="button" class="primary-btn" style="margin-top:14px;" disabled onclick="showQuizResult()">
-          ふたりの診断結果を見る
+          ふたりの診断結果を見る（タイマー自動開始）
         </button>
         <div id="quiz-result"></div>
       </div>
@@ -725,18 +720,18 @@
 
   <script>
     /* =========================
-       データ定義（ここを編集してカスタマイズ可能）
+       データ定義（共通点分析は全10種類）
        ========================= */
     const CATEGORIES = {
       food: {
         label: "🍜 食べ物・カフェ",
         items: [
-          { id: "ramen", label: "🍜 ラーメン", tag: "麺類好き" },
-          { id: "cafe", label: "☕ カフェ巡り", tag: "まったり派" },
-          { id: "sweet", label: "🍰 甘いもの", tag: "スイーツ好き" },
-          { id: "spicy", label: "🌶️ 辛いもの", tag: "刺激好き" },
-          { id: "sushi", label: "🍣 お寿司・和食", tag: "定番好き" },
-          { id: "bread", label: "🥐 パン・モーニング", tag: "朝活・ベーカリー" }
+          { id: "ramen", label: "🍜 ラーメン" },
+          { id: "cafe", label: "☕ カフェ巡り" },
+          { id: "sweet", label: "🍰 甘いもの" },
+          { id: "spicy", label: "🌶️ 辛いもの" },
+          { id: "sushi", label: "🍣 お寿司・和食" },
+          { id: "bread", label: "🥐 パン・モーニング" }
         ],
         pairTopics: {
           "ramen+cafe": "ガッツリ系とカフェ巡りのギャップが面白いですね！「最近見つけた一番おいしいお店はどこですか？」と聞いてみてください。",
@@ -747,26 +742,110 @@
       holiday: {
         label: "🌿 休日の過ごし方",
         items: [
-          { id: "sleep", label: "🛌 昼まで寝る・家", tag: "充電重視" },
-          { id: "drive", label: "🚗 ドライブ・散歩", tag: "おでかけ派" },
-          { id: "movie", label: "🎬 映画・動画", tag: "インドア鑑賞" },
-          { id: "shop", label: "🛍️ 買い物・街歩き", tag: "トレンド探索" },
-          { id: "game", label: "🎮 ゲーム・読書", tag: "没頭タイプ" },
-          { id: "nature", label: "⛰️ 自然・温泉", tag: "リフレッシュ派" }
+          { id: "sleep", label: "🛌 昼まで寝る・家" },
+          { id: "drive", label: "🚗 ドライブ・散歩" },
+          { id: "movie", label: "🎬 映画・動画" },
+          { id: "shop", label: "🛍️ 買い物・街歩き" },
+          { id: "game", label: "🎮 ゲーム・読書" },
+          { id: "nature", label: "⛰️ 自然・温泉" }
         ],
         defaultTopic: "「次の休みが丸一日あったら、朝起きて最初に何をしたいですか？」と聞いてみてください！"
       },
       culture: {
         label: "🎧 音楽・エンタメ",
         items: [
-          { id: "jpop", label: "🎵 J-POP・バンド", tag: "邦楽好き" },
-          { id: "anime", label: "✨ アニメ・漫画", tag: "ストーリー好き" },
-          { id: "radio", label: "📻 ラジオ・ポッドキャスト", tag: "声・トーク好き" },
-          { id: "photo", label: "📷 写真・カメラ", tag: "切り取り上手" },
-          { id: "live", label: "🎤 ライブ・フェス", tag: "熱量高め" },
-          { id: "retro", label: "📼 レトロ・昔の曲", tag: "エモい感性" }
+          { id: "jpop", label: "🎵 J-POP・バンド" },
+          { id: "anime", label: "✨ アニメ・漫画" },
+          { id: "radio", label: "📻 ラジオ・音声配信" },
+          { id: "photo", label: "📷 写真・カメラ" },
+          { id: "live", label: "🎤 ライブ・フェス" },
+          { id: "retro", label: "📼 レトロ・昔の曲" }
         ],
         defaultTopic: "「移動中や作業中によく聴く曲や作品があれば、1つ教えてください！」と聞いてみてください！"
+      },
+      season: {
+        label: "🌸 好きな季節・イベント",
+        items: [
+          { id: "spring", label: "🌸 春・お花見" },
+          { id: "summer", label: "🎆 夏・花火・海" },
+          { id: "autumn", label: "🍁 秋・紅葉・食欲" },
+          { id: "winter", label: "❄️ 冬・イルミ・こたつ" },
+          { id: "festival", label: "🏮 お祭り・文化祭" },
+          { id: "countdown", label: "🎍 年末年始・初詣" }
+        ],
+        defaultTopic: "「1年でいちばん好きな季節とその理由を教えてください！」と聞いてみてください！"
+      },
+      school: {
+        label: "📚 学校・勉強・部活",
+        items: [
+          { id: "morning", label: "🌅 朝型・通学時間" },
+          { id: "lunch", label: "🍱 お昼休み・学食" },
+          { id: "club", label: "🏃 運動部・体を動かす" },
+          { id: "artclub", label: "🎨 文化部・創作" },
+          { id: "focus", label: "✏️ 集中してコツコツ" },
+          { id: "afterschool", label: "🏫 放課後まったり" }
+        ],
+        defaultTopic: "「学校や日課の中で、一番好きな時間帯やちょっとした楽しみは何ですか？」と聞いてみてください！"
+      },
+      oshi: {
+        label: "🌟 推し活・ハマりもの",
+        items: [
+          { id: "idol", label: "💖 アイドル・グループ" },
+          { id: "voiceactor", label: "🎙️ 声優・クリエイター" },
+          { id: "goods", label: "🧸 グッズ・コレクション" },
+          { id: "fanart", label: "🖍️ イラスト・応援" },
+          { id: "world", label: "🗺️ 世界観・考察" },
+          { id: "casual", label: "😊 ゆるく気ままに" }
+        ],
+        defaultTopic: "「最近『これ好きだな〜』と推しているものやハマっていることはありますか？」と聞いてみてください！"
+      },
+      travel: {
+        label: "✈️ 旅行・おでかけスタイル",
+        items: [
+          { id: "plan", label: "🗺️ しっかり計画派" },
+          { id: "noplan", label: "🍃 ノープラン気まま派" },
+          { id: "gourmet", label: "🍡 ご当地グルメ目的" },
+          { id: "sight", label: "🏯 観光スポット巡り" },
+          { id: "hotel", label: "🏨 ホテル・宿くつろぎ" },
+          { id: "daytrip", label: "🚆 日帰りサクッと旅" }
+        ],
+        defaultTopic: "「今すぐどこかに旅行できるとしたら、どんな旅をしてみたいですか？」と聞いてみてください！"
+      },
+      media: {
+        label: "📱 動画・SNS・アプリ",
+        items: [
+          { id: "shortmovie", label: "📲 ショート動画" },
+          { id: "longmovie", label: "📺 長編動画・配信" },
+          { id: "photoapp", label: "🖼️ 写真・アルバム系" },
+          { id: "text", label: "📝 メモ・日記・読み物" },
+          { id: "puzzle", label: "🧩 パズル・脳トレ系" },
+          { id: "digitaldetox", label: "🌿 スマホ控えめ派" }
+        ],
+        defaultTopic: "「つい開いてしまうアプリや、最近おもしろかった動画のジャンルは何ですか？」と聞いてみてください！"
+      },
+      style: {
+        label: "🧢 ファッション・持ち物",
+        items: [
+          { id: "casual", label: "👕 カジュアル・動きやすさ" },
+          { id: "monotone", label: "🖤 モノトーン・シンプル" },
+          { id: "colorful", label: "🌈 カラフル・アクセント" },
+          { id: "bag", label: "🎒 大きめバッグ安心派" },
+          { id: "minimal", label: "👜 ミニマル・身軽派" },
+          { id: "scent", label: "🫧 香り・リップ・ケア" }
+        ],
+        defaultTopic: "「出かけるときに『これだけは絶対忘れない！』という必需品は何ですか？」と聞いてみてください！"
+      },
+      dream: {
+        label: "🚀 将来の夢・やってみたいこと",
+        items: [
+          { id: "skill", label: "💡 新しいスキル習得" },
+          { id: "abroad", label: "🌏 海外に行ってみたい" },
+          { id: "create", label: "🛠️ 何かを作ってみたい" },
+          { id: "job", label: "💼 気になる仕事・業界" },
+          { id: "health", label: "🏃 元気に楽しく暮らす" },
+          { id: "step", label: "🌱 まずは目の前の一歩" }
+        ],
+        defaultTopic: "「これから挑戦してみたいことや、ちょっと気になっている目標はありますか？」と聞いてみてください！"
       }
     };
 
@@ -795,86 +874,94 @@
     ];
 
     const GAMES = {
-      choice: [
-        {
-          prompt: "究極の二択！どっちを選ぶ？",
-          a: "一生「夏」だけ",
-          b: "一生「冬」だけ",
-          follow: "理由を10秒ずつ言い合ってみましょう！"
-        },
-        {
-          prompt: "究極の二択！どっちを選ぶ？",
-          a: "毎朝パン派",
-          b: "毎朝ごはん派",
-          follow: "お気に入りの具やトッピングも教えてみてください！"
-        },
-        {
-          prompt: "究極の二択！どっちを選ぶ？",
-          a: "タイムマシンで過去へ",
-          b: "タイムマシンで未来へ",
-          follow: "「もし行けたら何を見たい？」と質問してみましょう！"
-        }
-      ],
-      quiz: [
-        {
-          prompt: "10秒ミニクイズ！日本の世界自然遺産ではないのはどれ？",
-          a: "屋久島",
-          b: "富士山",
-          answer: "b",
-          explain: "富士山は「世界文化遺産」です！意外だった方へ一言どうぞ。"
-        },
-        {
-          prompt: "10秒ミニクイズ！トマトは野菜？果物？",
-          a: "園芸上は「野菜」",
-          b: "植物学上は「果物」",
-          answer: "a",
-          explain: "農林水産省や園芸の分類では「野菜」に区分されます！"
-        }
-      ],
-      word: [
-        {
-          prompt: "連想お題：「旅行」と聞いて思い浮かぶものは？",
-          a: "📸 思い出の写真",
-          b: "🍱 ご当地グルメ",
-          follow: "お互いの選んだ理由をシェアしてみましょう！"
-        },
-        {
-          prompt: "連想お題：「雨の日」にやりたくなることは？",
-          a: "☕ 室内でまったり",
-          b: "☔ 傘さしてお散歩",
-          follow: "雨の日のちょっとした楽しみ方を聞いてみましょう！"
-        }
-      ]
+      choice: {
+        duration: 30,
+        items: [
+          {
+            prompt: "究極の二択！どっちを選ぶ？",
+            a: "一生「夏」だけ",
+            b: "一生「冬」だけ",
+            follow: "理由を10秒ずつ言い合ってみましょう！"
+          },
+          {
+            prompt: "究極の二択！どっちを選ぶ？",
+            a: "毎朝パン派",
+            b: "毎朝ごはん派",
+            follow: "お気に入りの具やトッピングも教えてみてください！"
+          },
+          {
+            prompt: "究極の二択！どっちを選ぶ？",
+            a: "タイムマシンで過去へ",
+            b: "タイムマシンで未来へ",
+            follow: "「もし行けたら何を見たい？」と質問してみましょう！"
+          }
+        ]
+      },
+      quiz: {
+        duration: 10,
+        items: [
+          {
+            prompt: "10秒ミニクイズ！日本の世界自然遺産ではないのはどれ？",
+            a: "屋久島",
+            b: "富士山",
+            answer: "b",
+            explain: "富士山は「世界文化遺産」です！意外だった方へ一言どうぞ。"
+          },
+          {
+            prompt: "10秒ミニクイズ！トマトは野菜？果物？",
+            a: "園芸上は「野菜」",
+            b: "植物学上は「果物」",
+            answer: "a",
+            explain: "農林水産省や園芸の分類では「野菜」に区分されます！"
+          },
+          {
+            prompt: "10秒ミニクイズ！ペンギンがもともと生息していないのは？",
+            a: "南極周辺",
+            b: "北極周辺",
+            answer: "b",
+            explain: "野生のペンギンは基本的に南半球に生息しており、北極にはいません！"
+          }
+        ]
+      },
+      word: {
+        duration: 30,
+        items: [
+          {
+            prompt: "連想お題：「旅行」と聞いて思い浮かぶものは？",
+            a: "📸 思い出の写真",
+            b: "🍱 ご当地グルメ",
+            follow: "お互いの選んだ理由をシェアしてみましょう！"
+          },
+          {
+            prompt: "連想お題：「雨の日」にやりたくなることは？",
+            a: "☕ 室内でまったり",
+            b: "☔ 傘さしてお散歩",
+            follow: "雨の日のちょっとした楽しみ方を聞いてみましょう！"
+          }
+        ]
+      }
     };
 
     const QUIZ_QUESTIONS = [
       {
         q: "Q1. 新しいお店や場所に行くときは？",
         optA: "事前にしっかり調べる",
-        optB: "現地で気ままに決める",
-        traitA: "計画派",
-        traitB: "ひらめき派"
+        optB: "現地で気ままに決める"
       },
       {
         q: "Q2. 話しかけられたときのリアクションは？",
         optA: "ニコッと笑顔で即答",
-        optB: "ちょっと考えてから丁寧",
-        traitA: "リアクション豊か",
-        traitB: "じっくりマイペース"
+        optB: "ちょっと考えてから丁寧"
       },
       {
         q: "Q3. 休日のエネルギーチャージ法は？",
         optA: "人と話したり外に出る",
-        optB: "1人の時間で心を整える",
-        traitA: "シェア元気型",
-        traitB: "おだやか充電型"
+        optB: "1人の時間で心を整える"
       },
       {
         q: "Q4. 気になる話題が出たら？",
         optA: "「それ気になる！」と深掘り",
-        optB: "「へぇ〜！」と楽しく共感",
-        traitA: "探求好奇心",
-        traitB: "共感ムードメーカー"
+        optB: "「へぇ〜！」と楽しく共感"
       }
     ];
 
@@ -901,12 +988,13 @@
     let currentGameType = "choice";
     let currentGameIndex = 0;
     let gameTimerId = null;
-    let gameSecondsLeft = 30;
+    let gameSecondsLeft = GAMES.choice.duration;
     let gamePickA = null;
     let gamePickB = null;
 
     let quizAnswersA = {};
     let quizAnswersB = {};
+    let quizTimerId = null;
 
     /* =========================
        画面切り替え
@@ -921,6 +1009,18 @@
         if (el) el.classList.toggle("active", nav === viewName);
       });
       window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (viewName === "game") {
+        resetGameRound(true);
+      } else if (gameTimerId) {
+        clearInterval(gameTimerId);
+        gameTimerId = null;
+      }
+
+      if (viewName !== "quiz" && quizTimerId) {
+        clearInterval(quizTimerId);
+        quizTimerId = null;
+      }
     }
 
     /* =========================
@@ -1143,39 +1243,40 @@
     }
 
     /* =========================
-       3. 30秒ミニゲーム
+       3. ミニゲーム（自動タイマー対応）
        ========================= */
     function selectGameType(type, btnEl) {
       currentGameType = type;
       currentGameIndex = 0;
       document.querySelectorAll("#view-game .pill-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
-      resetGameRound(false);
+      resetGameRound(true);
     }
 
     function nextGameRound() {
-      const list = GAMES[currentGameType];
+      const list = GAMES[currentGameType].items;
       currentGameIndex = (currentGameIndex + 1) % list.length;
-      resetGameRound(false);
+      resetGameRound(true);
     }
 
-    function resetGameRound(keepTimer) {
+    function resetGameRound(autoStart) {
       gamePickA = null;
       gamePickB = null;
-      if (!keepTimer) {
-        if (gameTimerId) {
-          clearInterval(gameTimerId);
-          gameTimerId = null;
-        }
-        gameSecondsLeft = 30;
-        document.getElementById("game-timer").textContent = "⏱️ 30s";
+      if (gameTimerId) {
+        clearInterval(gameTimerId);
+        gameTimerId = null;
       }
+      gameSecondsLeft = GAMES[currentGameType].duration;
+      document.getElementById("game-timer").textContent = `⏱️ ${gameSecondsLeft}s`;
       renderGameStage();
+      if (autoStart) {
+        startGameTimer();
+      }
     }
 
     function startGameTimer() {
       if (gameTimerId) clearInterval(gameTimerId);
-      gameSecondsLeft = 30;
+      gameSecondsLeft = GAMES[currentGameType].duration;
       const timerEl = document.getElementById("game-timer");
       timerEl.textContent = `⏱️ ${gameSecondsLeft}s`;
       gameTimerId = setInterval(() => {
@@ -1190,7 +1291,7 @@
     }
 
     function renderGameStage() {
-      const item = GAMES[currentGameType][currentGameIndex];
+      const item = GAMES[currentGameType].items[currentGameIndex];
       const stage = document.getElementById("game-stage");
 
       let extraNote = "";
@@ -1302,15 +1403,25 @@
       const aPlan = quizAnswersA[0] === "A" ? "しっかり計画派" : "ひらめき自由派";
       const bPlan = quizAnswersB[0] === "A" ? "しっかり計画派" : "ひらめき自由派";
 
-      let duoTitle = "🌿 心地よいリズムのふたり";
-      let duoComment = "お互いのテンポを大切にしながら、少しずつ距離を縮められる相性です！";
-      if (sameCount >= 3) {
-        duoTitle = "✨ 感覚シンクロ率バツグン！";
-        duoComment = "驚くほど似たポイントがたくさん！初対面でも自然体で話しやすい組み合わせです。";
-      } else if (sameCount <= 1) {
-        duoTitle = "🌈 凸凹ナイスコンビ！";
-        duoComment = "違うタイプだからこそ、相手の話に「なるほど！」と新鮮な発見が生まれます。";
+      let duoTitle = "";
+      let duoComment = "";
+
+      if (sameCount === 4) {
+        duoTitle = "🌟 4問すべて完全一致！運命レベルのシンクロ！";
+        duoComment = "4つ全部が同じ選択！まるで最初から息が合っていたかのように、テンポよく会話が広がりそうです。";
+      } else if (sameCount === 3) {
+        duoTitle = "✨ 3問一致！心地よく通じ合う好相性！";
+        duoComment = "4つのうち3つが一致！基本の感覚が近く、1つだけ違うポイントについて聞き合うとさらに盛り上がります。";
+      } else if (sameCount === 2) {
+        duoTitle = "🌿 2問一致！バランス◎の自然体ペア！";
+        duoComment = "似たところと違うところが半分ずつ！お互いのテンポを大切にしながら楽しく話せる組み合わせです。";
+      } else {
+        duoTitle = "🌈 凸凹ナイスコンビ！新しい発見がいっぱい！";
+        duoComment = "違うタイプだからこそ、「なんでそっちを選んだの？」と聞き合うことで新鮮な面白さが生まれます。";
       }
+
+      let talkSec = 30;
+      if (quizTimerId) clearInterval(quizTimerId);
 
       document.getElementById("quiz-result").innerHTML = `
         <div class="result-box">
@@ -1318,8 +1429,26 @@
           <div style="font-weight:800; font-size:1.08rem; margin-bottom:4px;">${duoTitle}</div>
           <div style="font-size:0.9rem;">Aさん：${aPlan} ／ Bさん：${bPlan}</div>
           <div class="topic-quote">💬 ${duoComment}</div>
+          <div id="quiz-talk-timer" style="margin-top:10px; font-weight:800; color:var(--rescue);">⏱️ 結果トークタイマー自動開始：${talkSec}秒</div>
         </div>
       `;
+
+      quizTimerId = setInterval(() => {
+        talkSec -= 1;
+        const el = document.getElementById("quiz-talk-timer");
+        if (!el) {
+          clearInterval(quizTimerId);
+          quizTimerId = null;
+          return;
+        }
+        if (talkSec > 0) {
+          el.textContent = `⏱️ 結果トークタイマー：残り ${talkSec}秒`;
+        } else {
+          clearInterval(quizTimerId);
+          quizTimerId = null;
+          el.textContent = "⏰ 30秒経過！次の質問やレスキューボタンも使ってみましょう";
+        }
+      }, 1000);
     }
 
     /* =========================
