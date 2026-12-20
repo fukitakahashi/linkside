@@ -652,7 +652,7 @@
         </div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
-          <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 10s</div>
+          <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 30s</div>
           <div class="btn-row" style="margin-top:0;">
             <button type="button" class="secondary-btn" onclick="startGameTimer()">リスタート</button>
             <button type="button" class="secondary-btn" onclick="nextGameRound()">次のお題へ</button>
@@ -667,10 +667,10 @@
     <section id="view-quiz" class="hidden">
       <div class="card">
         <h2 class="section-title">🔮 ふたりでタイプ診断</h2>
-        <p class="section-desc">4つの質問に2人で同時にタップ！結果表示と同時に30秒フリートークタイマーが自動スタートします。</p>
+        <p class="section-desc">4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。</p>
         <div id="quiz-container"></div>
         <button id="btn-quiz-result" type="button" class="primary-btn" style="margin-top:14px;" disabled onclick="showQuizResult()">
-          ふたりの診断結果を見る（タイマー自動開始）
+          ふたりの診断結果を見る
         </button>
         <div id="quiz-result"></div>
       </div>
@@ -720,7 +720,7 @@
 
   <script>
     /* =========================
-       データ定義（共通点分析は全10種類）
+       データ定義（共通点分析は全10種類・連想お題は全3問）
        ========================= */
     const CATEGORIES = {
       food: {
@@ -937,6 +937,12 @@
             a: "☕ 室内でまったり",
             b: "☔ 傘さしてお散歩",
             follow: "雨の日のちょっとした楽しみ方を聞いてみましょう！"
+          },
+          {
+            prompt: "連想お題：「放課後・休日」と聞いて思い浮かぶものは？",
+            a: "🍦 寄り道スイーツ",
+            b: "🎧 音楽と散歩",
+            follow: "「つい寄り道しちゃう場所」を教え合ってみましょう！"
           }
         ]
       }
@@ -994,7 +1000,6 @@
 
     let quizAnswersA = {};
     let quizAnswersB = {};
-    let quizTimerId = null;
 
     /* =========================
        画面切り替え
@@ -1015,11 +1020,6 @@
       } else if (gameTimerId) {
         clearInterval(gameTimerId);
         gameTimerId = null;
-      }
-
-      if (viewName !== "quiz" && quizTimerId) {
-        clearInterval(quizTimerId);
-        quizTimerId = null;
       }
     }
 
@@ -1345,7 +1345,7 @@
     }
 
     /* =========================
-       4. ふたりでタイプ診断
+       4. ふたりでタイプ診断（タイマーなし）
        ========================= */
     function initQuiz() {
       const wrap = document.getElementById("quiz-container");
@@ -1420,35 +1420,14 @@
         duoComment = "違うタイプだからこそ、「なんでそっちを選んだの？」と聞き合うことで新鮮な面白さが生まれます。";
       }
 
-      let talkSec = 30;
-      if (quizTimerId) clearInterval(quizTimerId);
-
       document.getElementById("quiz-result").innerHTML = `
         <div class="result-box">
           <span class="match-badge">一致 ${sameCount}/${QUIZ_QUESTIONS.length} 問</span>
           <div style="font-weight:800; font-size:1.08rem; margin-bottom:4px;">${duoTitle}</div>
           <div style="font-size:0.9rem;">Aさん：${aPlan} ／ Bさん：${bPlan}</div>
           <div class="topic-quote">💬 ${duoComment}</div>
-          <div id="quiz-talk-timer" style="margin-top:10px; font-weight:800; color:var(--rescue);">⏱️ 結果トークタイマー自動開始：${talkSec}秒</div>
         </div>
       `;
-
-      quizTimerId = setInterval(() => {
-        talkSec -= 1;
-        const el = document.getElementById("quiz-talk-timer");
-        if (!el) {
-          clearInterval(quizTimerId);
-          quizTimerId = null;
-          return;
-        }
-        if (talkSec > 0) {
-          el.textContent = `⏱️ 結果トークタイマー：残り ${talkSec}秒`;
-        } else {
-          clearInterval(quizTimerId);
-          quizTimerId = null;
-          el.textContent = "⏰ 30秒経過！次の質問やレスキューボタンも使ってみましょう";
-        }
-      }, 1000);
     }
 
     /* =========================
