@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LINKSIDE — 沈黙を笑顔にする対面型アイスブレイカー</title>
+  <title>LINKSIDE — Face-to-Face AI Icebreaker</title>
   <style>
     :root {
       --bg: #fdf8f2;
@@ -67,6 +67,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .badge-no-reg {
@@ -82,6 +83,37 @@
     .brand-sub {
       font-size: 0.78rem;
       color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--text);
+      color: #ffffff;
     }
 
     .btn-home-mini {
@@ -281,7 +313,7 @@
       border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -452,7 +484,7 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       padding: 6px 2px;
       border-radius: 10px;
@@ -474,7 +506,7 @@
       border: none;
       border-radius: 14px;
       padding: 8px 4px;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
@@ -530,47 +562,53 @@
       <div>
         <div class="brand-title">
           <span>🤝 LINKSIDE</span>
-          <span class="badge-no-reg">登録不要・1台でOK</span>
+          <span id="badge-no-reg" class="badge-no-reg">登録不要・1台でOK</span>
         </div>
-        <div class="brand-sub">沈黙を笑顔にする対面型アイスブレイカー</div>
+        <div id="brand-sub" class="brand-sub">沈黙を笑顔にする対面型アイスブレイカー</div>
       </div>
-      <button type="button" class="btn-home-mini" onclick="switchView('home')">ホーム</button>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button id="lang-ja" type="button" class="lang-btn active" onclick="setLanguage('ja')">JA</button>
+          <button id="lang-en" type="button" class="lang-btn" onclick="setLanguage('en')">EN</button>
+        </div>
+        <button id="btn-home-mini" type="button" class="btn-home-mini" onclick="switchView('home')">ホーム</button>
+      </div>
     </header>
 
     <!-- ホーム画面 -->
     <section id="view-home">
       <div class="hero-banner">
-        <h1>1台の画面を2人で覗き込むだけ。</h1>
-        <p>キーボード入力なし・タップ中心で、初対面の緊張や気まずさをふわりと和らげます。</p>
+        <h1 id="hero-title">1台の画面を2人で覗き込むだけ。</h1>
+        <p id="hero-desc">キーボード入力なし・タップ中心で、初対面の緊張や気まずさをふわりと和らげます。</p>
       </div>
 
       <div class="menu-grid">
         <button type="button" class="menu-card" onclick="switchView('common')">
           <span class="menu-icon">✨</span>
-          <span class="menu-name">共通点分析</span>
-          <span class="menu-text">10種類のテーマから好きなものをタップして共通点を発見</span>
+          <span id="menu-common-name" class="menu-name">共通点分析</span>
+          <span id="menu-common-text" class="menu-text">10種類のテーマから好きなものをタップして共通点を発見</span>
         </button>
 
         <button type="button" class="menu-card" onclick="switchView('voice')">
           <span class="menu-icon">🎙️</span>
-          <span class="menu-name">音声から話題生成</span>
-          <span class="menu-text">10秒・30秒の会話から次のトークテーマを提案</span>
+          <span id="menu-voice-name" class="menu-name">音声から話題生成</span>
+          <span id="menu-voice-text" class="menu-text">10秒・30秒の会話から次のトークテーマを提案</span>
         </button>
 
         <button type="button" class="menu-card" onclick="switchView('game')">
           <span class="menu-icon">⚡</span>
-          <span class="menu-name">ミニゲーム（自動タイマー）</span>
-          <span class="menu-text">開くと自動でタイマー始動！究極の二択・10秒クイズ・連想お題</span>
+          <span id="menu-game-name" class="menu-name">ミニゲーム（自動タイマー）</span>
+          <span id="menu-game-text" class="menu-text">開くと自動でタイマー始動！究極の二択・10秒クイズ・連想お題</span>
         </button>
 
         <button type="button" class="menu-card" onclick="switchView('quiz')">
           <span class="menu-icon">🔮</span>
-          <span class="menu-name">ふたりでタイプ診断</span>
-          <span class="menu-text">同時に質問に答えてお互いの意外な一面をチェック</span>
+          <span id="menu-quiz-name" class="menu-name">ふたりでタイプ診断</span>
+          <span id="menu-quiz-text" class="menu-text">同時に質問に答えてお互いの意外な一面をチェック</span>
         </button>
       </div>
 
-      <div class="privacy-note">
+      <div id="privacy-note" class="privacy-note">
         🔒 <strong>安心設計：</strong>入力や選択はすべてお使いのブラウザ内だけで処理され、外部サーバーへ保存しません。音声機能を使う場合も録音データを保存しない設計です。
       </div>
     </section>
@@ -578,15 +616,15 @@
     <!-- 1. 共通点分析 -->
     <section id="view-common" class="hidden">
       <div class="card">
-        <h2 class="section-title">✨ AIによる共通点分析（全10種類）</h2>
-        <p class="section-desc">10種類のテーマから選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。</p>
+        <h2 id="common-title" class="section-title">✨ AIによる共通点分析（全10種類）</h2>
+        <p id="common-desc" class="section-desc">10種類のテーマから選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。</p>
         <div id="common-categories" class="pill-row"></div>
       </div>
 
       <div class="players-row">
         <div class="player-panel a">
           <div class="player-header">
-            <span class="player-tag">Aさん</span>
+            <span id="label-a-common" class="player-tag">Aさん</span>
             <span id="turn-a" class="turn-pill">選択中 (0/2)</span>
           </div>
           <div id="choices-a" class="choices-grid"></div>
@@ -594,7 +632,7 @@
 
         <div class="player-panel b">
           <div class="player-header">
-            <span class="player-tag">Bさん</span>
+            <span id="label-b-common" class="player-tag">Bさん</span>
             <span id="turn-b" class="turn-pill">選択中 (0/2)</span>
           </div>
           <div id="choices-b" class="choices-grid"></div>
@@ -606,8 +644,8 @@
           共通点＆トークテーマを見る
         </button>
         <div class="btn-row">
-          <button type="button" class="secondary-btn" onclick="resetCommon()">選び直す</button>
-          <button type="button" class="secondary-btn" onclick="openRescue()">🆘 話題に困ったら</button>
+          <button id="btn-reset-common" type="button" class="secondary-btn" onclick="resetCommon()">選び直す</button>
+          <button id="btn-rescue-common" type="button" class="secondary-btn" onclick="openRescue()">🆘 話題に困ったら</button>
         </div>
         <div id="common-result"></div>
       </div>
@@ -616,8 +654,8 @@
     <!-- 2. 音声からのトークテーマ生成 -->
     <section id="view-voice" class="hidden">
       <div class="card">
-        <h2 class="section-title">🎙️ 音声からトークテーマ生成</h2>
-        <p class="section-desc">秒数を選んで話しかけるか、マイクが使えない環境では「デモ会話で試す」を押してみてください。</p>
+        <h2 id="voice-title" class="section-title">🎙️ 音声からトークテーマ生成</h2>
+        <p id="voice-desc" class="section-desc">秒数を選んで話しかけるか、マイクが使えない環境では「デモ会話で試す」を押してみてください。</p>
 
         <div class="pill-row">
           <button id="dur-10" type="button" class="pill-btn active" onclick="setVoiceDuration(10)">10秒モード</button>
@@ -630,7 +668,7 @@
           <button id="btn-voice-start" type="button" class="primary-btn" style="flex:1" onclick="startVoiceSession()">
             マイクで聞く（デモ自動フォールバック対応）
           </button>
-          <button type="button" class="secondary-btn" onclick="runVoiceDemo()">デモ会話で試す</button>
+          <button id="btn-voice-demo" type="button" class="secondary-btn" onclick="runVoiceDemo()">デモ会話で試す</button>
         </div>
 
         <div id="voice-status" class="section-desc" style="margin-top:10px; margin-bottom:0;">待機中</div>
@@ -642,20 +680,20 @@
     <!-- 3. ミニゲーム（自動スタート対応） -->
     <section id="view-game" class="hidden">
       <div class="card">
-        <h2 class="section-title">⚡ ミニゲーム</h2>
-        <p class="section-desc">画面を開いたりお題を変えたりすると、タイマーが自動でスタートします！</p>
+        <h2 id="game-title" class="section-title">⚡ ミニゲーム</h2>
+        <p id="game-desc" class="section-desc">画面を開いたりお題を変えたりすると、タイマーが自動でスタートします！</p>
 
-        <div class="pill-row">
-          <button type="button" class="pill-btn active" onclick="selectGameType('choice', this)">究極の二択（30秒）</button>
-          <button type="button" class="pill-btn" onclick="selectGameType('quiz', this)">10秒ミニクイズ（10秒）</button>
-          <button type="button" class="pill-btn" onclick="selectGameType('word', this)">連想お題（30秒）</button>
+        <div id="game-type-pills" class="pill-row">
+          <button id="gtype-choice" type="button" class="pill-btn active" onclick="selectGameType('choice', this)">究極の二択（30秒）</button>
+          <button id="gtype-quiz" type="button" class="pill-btn" onclick="selectGameType('quiz', this)">10秒ミニクイズ（10秒）</button>
+          <button id="gtype-word" type="button" class="pill-btn" onclick="selectGameType('word', this)">連想お題（30秒）</button>
         </div>
 
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
           <div id="game-timer" style="font-size:1.4rem; font-weight:800; color:var(--rescue);">⏱️ 30s</div>
           <div class="btn-row" style="margin-top:0;">
-            <button type="button" class="secondary-btn" onclick="startGameTimer()">リスタート</button>
-            <button type="button" class="secondary-btn" onclick="nextGameRound()">次のお題へ</button>
+            <button id="btn-game-restart" type="button" class="secondary-btn" onclick="startGameTimer()">リスタート</button>
+            <button id="btn-game-next" type="button" class="secondary-btn" onclick="nextGameRound()">次のお題へ</button>
           </div>
         </div>
 
@@ -666,8 +704,8 @@
     <!-- 4. ふたりでタイプ診断 -->
     <section id="view-quiz" class="hidden">
       <div class="card">
-        <h2 class="section-title">🔮 ふたりでタイプ診断</h2>
-        <p class="section-desc">4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。</p>
+        <h2 id="quiz-title" class="section-title">🔮 ふたりでタイプ診断</h2>
+        <p id="quiz-desc" class="section-desc">4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。</p>
         <div id="quiz-container"></div>
         <button id="btn-quiz-result" type="button" class="primary-btn" style="margin-top:14px;" disabled onclick="showQuizResult()">
           ふたりの診断結果を見る
@@ -681,219 +719,429 @@
   <div id="rescue-modal" class="modal-backdrop" onclick="closeRescueOnBackdrop(event)">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:1.05rem; color:var(--rescue);">🆘 レスキュー話題ボタン</strong>
-        <button type="button" class="secondary-btn" style="min-height:34px; padding:4px 10px;" onclick="closeRescue()">閉じる</button>
+        <strong id="rescue-modal-title" style="font-size:1.05rem; color:var(--rescue);">🆘 レスキュー話題ボタン</strong>
+        <button id="btn-rescue-close" type="button" class="secondary-btn" style="min-height:34px; padding:4px 10px;" onclick="closeRescue()">閉じる</button>
       </div>
-      <p class="section-desc" style="margin-top:6px;">会話が途切れたら、そのまま声に出して聞いてみてください！</p>
+      <p id="rescue-modal-desc" class="section-desc" style="margin-top:6px;">会話が途切れたら、そのまま声に出して聞いてみてください！</p>
       <div id="rescue-text" class="rescue-question"></div>
       <div class="btn-row">
-        <button type="button" class="primary-btn" style="flex:1" onclick="drawRescueTopic()">別の質問を引く</button>
+        <button id="btn-rescue-next" type="button" class="primary-btn" style="flex:1" onclick="drawRescueTopic()">別の質問を引く</button>
       </div>
     </div>
   </div>
 
   <!-- 下部ナビゲーション -->
-  <nav class="bottom-nav" aria-label="メインナビゲーション">
+  <nav class="bottom-nav" aria-label="Main navigation">
     <div class="bottom-nav-inner">
       <button id="nav-common" type="button" class="nav-item" onclick="switchView('common')">
         <span>✨</span>
-        <span>共通点</span>
+        <span id="nav-common-label">共通点</span>
       </button>
       <button id="nav-voice" type="button" class="nav-item" onclick="switchView('voice')">
         <span>🎙️</span>
-        <span>音声話題</span>
+        <span id="nav-voice-label">音声話題</span>
       </button>
       <button type="button" class="nav-rescue" onclick="openRescue()">
         <span>🆘</span>
-        <span>レスキュー</span>
+        <span id="nav-rescue-label">レスキュー</span>
       </button>
       <button id="nav-game" type="button" class="nav-item" onclick="switchView('game')">
         <span>⚡</span>
-        <span>ミニゲーム</span>
+        <span id="nav-game-label">ミニゲーム</span>
       </button>
       <button id="nav-quiz" type="button" class="nav-item" onclick="switchView('quiz')">
         <span>🔮</span>
-        <span>タイプ診断</span>
+        <span id="nav-quiz-label">タイプ診断</span>
       </button>
     </div>
   </nav>
 
   <script>
     /* =========================
-       データ定義（共通点分析は全10種類・連想お題は全3問）
+       多言語UIテキスト定義
+       ========================= */
+    const UI_TEXT = {
+      ja: {
+        docTitle: "LINKSIDE — 沈黙を笑顔にする対面型アイスブレイカー",
+        badgeNoReg: "登録不要・1台でOK",
+        brandSub: "沈黙を笑顔にする対面型アイスブレイカー",
+        homeBtn: "ホーム",
+        heroTitle: "1台の画面を2人で覗き込むだけ。",
+        heroDesc: "キーボード入力なし・タップ中心で、初対面の緊張や気まずさをふわりと和らげます。",
+        menuCommonName: "共通点分析",
+        menuCommonText: "10種類のテーマから好きなものをタップして共通点を発見",
+        menuVoiceName: "音声から話題生成",
+        menuVoiceText: "10秒・30秒の会話から次のトークテーマを提案",
+        menuGameName: "ミニゲーム（自動タイマー）",
+        menuGameText: "開くと自動でタイマー始動！究極の二択・10秒クイズ・連想お題",
+        menuQuizName: "ふたりでタイプ診断",
+        menuQuizText: "同時に質問に答えてお互いの意外な一面をチェック",
+        privacyHtml: "🔒 <strong>安心設計：</strong>入力や選択はすべてお使いのブラウザ内だけで処理され、外部サーバーへ保存しません。音声機能を使う場合も録音データを保存しない設計です。",
+        commonTitle: "✨ AIによる共通点分析（全10種類）",
+        commonDesc: "10種類のテーマから選んで、AさんとBさんが好きなものを交互にタップしましょう（各2つまで選択可・もう一度押すと解除）。",
+        playerA: "Aさん",
+        playerB: "Bさん",
+        turnPrefix: "選択中",
+        turnEmptyA: "Aさんの番",
+        turnEmptyB: "Bさんの番",
+        analyzeCommon: "共通点＆トークテーマを見る",
+        resetCommon: "選び直す",
+        rescueCommon: "🆘 話題に困ったら",
+        aiCommentBadge: "AI分析コメント",
+        recTopicPrefix: "おすすめトーク",
+        voiceTitle: "🎙️ 音声からトークテーマ生成",
+        voiceDesc: "秒数を選んで話しかけるか、マイクが使えない環境では「デモ会話で試す」を押してみてください。",
+        dur10: "10秒モード",
+        dur30: "30秒モード",
+        secSuffix: "秒",
+        voiceStart: "マイクで聞く（デモ自動フォールバック対応）",
+        voiceDemo: "デモ会話で試す",
+        voiceIdle: "待機中",
+        voiceTranscriptPlaceholder: "ここに拾った言葉や会話メモが表示されます。",
+        voiceListening: "🎙️ 会話を聞いています…（終了後にテーマを生成します）",
+        voiceParsing: "音声を解析中…",
+        voiceNoMicPrefix: "（マイク許可なしのためデモ会話を使用）",
+        voiceUnsuppPrefix: "（ブラウザ非対応のためデモ会話を使用）",
+        voiceDoneTimer: "完了！",
+        voiceDemoDone: "✅ デモ会話から次のトークテーマを生成しました",
+        nextTopicPrefix: "次のトークテーマ",
+        fallbackMood: "軽やかフリートーク",
+        fallbackTopic: "「さっきの話にちなんで、最近ちょっと気になっていることはありますか？」",
+        gameTitle: "⚡ ミニゲーム",
+        gameDesc: "画面を開いたりお題を変えたりすると、タイマーが自動でスタートします！",
+        gtypeChoice: "究極の二択（30秒）",
+        gtypeQuiz: "10秒ミニクイズ（10秒）",
+        gtypeWord: "連想お題（30秒）",
+        gameRestart: "リスタート",
+        gameNext: "次のお題へ",
+        timeUp: "⏰ タイムアップ！",
+        picked: "選択済み",
+        tapPrompt: "タップ",
+        quizResultLabel: (aOk, bOk) => `結果：Aさん ${aOk ? "⭕ 正解！" : "💨"} ／ Bさん ${bOk ? "⭕ 正解！" : "💨"}`,
+        sameChoice: "🎯 2人とも同じ選択！",
+        diffChoice: "🔀 2人の選択が分かれました！",
+        quizTitle: "🔮 ふたりでタイプ診断",
+        quizDesc: "4つの質問に2人で同時にタップ！お互いの意外なスタイルや相性コメントが出ます。",
+        showQuizResult: "ふたりの診断結果を見る",
+        matchBadge: (same, total) => `一致 ${same}/${total} 問`,
+        planA: "しっかり計画派",
+        freeA: "ひらめき自由派",
+        duoLine: (aPlan, bPlan) => `Aさん：${aPlan} ／ Bさん：${bPlan}`,
+        rescueModalTitle: "🆘 レスキュー話題ボタン",
+        rescueClose: "閉じる",
+        rescueModalDesc: "会話が途切れたら、そのまま声に出して聞いてみてください！",
+        rescueNext: "別の質問を引く",
+        navCommon: "共通点",
+        navVoice: "音声話題",
+        navRescue: "レスキュー",
+        navGame: "ミニゲーム",
+        navQuiz: "タイプ診断"
+      },
+      en: {
+        docTitle: "LINKSIDE — Face-to-Face AI Icebreaker",
+        badgeNoReg: "No Sign-Up · 1 Phone",
+        brandSub: "Turning silence into smiles face-to-face",
+        homeBtn: "Home",
+        heroTitle: "Just look at one screen together.",
+        heroDesc: "No typing required—tap-first prompts that ease first-meeting nerves naturally.",
+        menuCommonName: "Shared Interests",
+        menuCommonText: "Tap favorites across 10 themes to spot overlaps & prompts",
+        menuVoiceName: "Voice to Topic",
+        menuVoiceText: "Turn a 10s or 30s chat into your next conversation starter",
+        menuGameName: "Mini Games (Auto Timer)",
+        menuGameText: "Timer starts automatically! Would You Rather, 10s Quiz & Word Match",
+        menuQuizName: "Vibe & Type Match",
+        menuQuizText: "Answer 4 questions together to discover fun personality contrasts",
+        privacyHtml: "🔒 <strong>Privacy first:</strong> All selections run locally in your browser and are never saved to an external server. Audio is not stored.",
+        commonTitle: "✨ AI Shared Interest Finder (10 Themes)",
+        commonDesc: "Pick a theme and tap up to 2 favorites each (tap again to unselect).",
+        playerA: "Person A",
+        playerB: "Person B",
+        turnPrefix: "Picked",
+        turnEmptyA: "A's turn",
+        turnEmptyB: "B's turn",
+        analyzeCommon: "See Matches & Conversation Starters",
+        resetCommon: "Reset",
+        rescueCommon: "🆘 Stuck for words?",
+        aiCommentBadge: "AI Insight",
+        recTopicPrefix: "Try asking",
+        voiceTitle: "🎙️ Voice to Conversation Topic",
+        voiceDesc: "Pick 10s or 30s and speak, or tap Try Demo Chat if mic access isn't available.",
+        dur10: "10s Mode",
+        dur30: "30s Mode",
+        secSuffix: "s",
+        voiceStart: "Listen with Mic (Demo fallback)",
+        voiceDemo: "Try Demo Chat",
+        voiceIdle: "Ready",
+        voiceTranscriptPlaceholder: "Recognized words or sample conversation will appear here.",
+        voiceListening: "🎙️ Listening… (Topic generated when finished)",
+        voiceParsing: "Analyzing speech…",
+        voiceNoMicPrefix: "(Demo chat used — mic not allowed) ",
+        voiceUnsuppPrefix: "(Demo chat used — browser unsupported) ",
+        voiceDoneTimer: "Done!",
+        voiceDemoDone: "✅ Generated a follow-up topic from demo chat",
+        nextTopicPrefix: "Next topic",
+        fallbackMood: "Light Free Talk",
+        fallbackTopic: "\"Building on what you just shared, what's something small you're looking forward to lately?\"",
+        gameTitle: "⚡ Mini Games",
+        gameDesc: "The countdown starts automatically when you open or switch prompts!",
+        gtypeChoice: "Would You Rather (30s)",
+        gtypeQuiz: "10s Mini Quiz (10s)",
+        gtypeWord: "Word Association (30s)",
+        gameRestart: "Restart",
+        gameNext: "Next Prompt",
+        timeUp: "⏰ Time's up!",
+        picked: "Picked",
+        tapPrompt: "Tap",
+        quizResultLabel: (aOk, bOk) => `Result: Person A ${aOk ? "⭕ Correct!" : "💨"} / Person B ${bOk ? "⭕ Correct!" : "💨"}`,
+        sameChoice: "🎯 Same pick!",
+        diffChoice: "🔀 Different picks!",
+        quizTitle: "🔮 Duo Type Match",
+        quizDesc: "Tap 4 quick questions together to see how your styles align.",
+        showQuizResult: "Reveal Duo Result",
+        matchBadge: (same, total) => `${same}/${total} Matched`,
+        planA: "Planner",
+        freeA: "Go-with-the-flow",
+        duoLine: (aPlan, bPlan) => `Person A: ${aPlan} / Person B: ${bPlan}`,
+        rescueModalTitle: "🆘 Rescue Topic Button",
+        rescueClose: "Close",
+        rescueModalDesc: "Hit a lull? Read this question out loud!",
+        rescueNext: "Draw Another",
+        navCommon: "Matches",
+        navVoice: "Voice",
+        navRescue: "Rescue",
+        navGame: "Games",
+        navQuiz: "Type"
+      }
+    };
+
+    /* =========================
+       多言語コンテンツデータ（共通点分析10種類・連想お題3問）
        ========================= */
     const CATEGORIES = {
       food: {
-        label: "🍜 食べ物・カフェ",
+        label: { ja: "🍜 食べ物・カフェ", en: "🍜 Food & Cafes" },
         items: [
-          { id: "ramen", label: "🍜 ラーメン" },
-          { id: "cafe", label: "☕ カフェ巡り" },
-          { id: "sweet", label: "🍰 甘いもの" },
-          { id: "spicy", label: "🌶️ 辛いもの" },
-          { id: "sushi", label: "🍣 お寿司・和食" },
-          { id: "bread", label: "🥐 パン・モーニング" }
+          { id: "ramen", label: { ja: "🍜 ラーメン", en: "🍜 Ramen" } },
+          { id: "cafe", label: { ja: "☕ カフェ巡り", en: "☕ Cafe Hopping" } },
+          { id: "sweet", label: { ja: "🍰 甘いもの", en: "🍰 Sweets" } },
+          { id: "spicy", label: { ja: "🌶️ 辛いもの", en: "🌶️ Spicy Food" } },
+          { id: "sushi", label: { ja: "🍣 お寿司・和食", en: "🍣 Sushi & Washoku" } },
+          { id: "bread", label: { ja: "🥐 パン・モーニング", en: "🥐 Bakery & Brunch" } }
         ],
         pairTopics: {
-          "ramen+cafe": "ガッツリ系とカフェ巡りのギャップが面白いですね！「最近見つけた一番おいしいお店はどこですか？」と聞いてみてください。",
-          "sweet+spicy": "甘党と辛党のミックス！「辛いものを食べたあとに甘いもので締める派ですか？」と聞いて盛り上がってみましょう。"
+          "ramen+cafe": {
+            ja: "ガッツリ系とカフェ巡りのギャップが面白いですね！「最近見つけた一番おいしいお店はどこですか？」と聞いてみてください。",
+            en: "Hearty noodles plus cozy cafes is a fun combo! Ask: \"What's the best spot you've discovered recently?\""
+          },
+          "sweet+spicy": {
+            ja: "甘党と辛党のミックス！「辛いものを食べたあとに甘いもので締める派ですか？」と聞いて盛り上がってみましょう。",
+            en: "Sweet meets spicy! Ask: \"Do you like finishing spicy food with something sweet?\""
+          }
         },
-        defaultTopic: "「最近食べて一番テンションが上がったものは何ですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「最近食べて一番テンションが上がったものは何ですか？」と聞いてみてください！",
+          en: "Ask: \"What's something you ate recently that really made your day?\""
+        }
       },
       holiday: {
-        label: "🌿 休日の過ごし方",
+        label: { ja: "🌿 休日の過ごし方", en: "🌿 Days Off" },
         items: [
-          { id: "sleep", label: "🛌 昼まで寝る・家" },
-          { id: "drive", label: "🚗 ドライブ・散歩" },
-          { id: "movie", label: "🎬 映画・動画" },
-          { id: "shop", label: "🛍️ 買い物・街歩き" },
-          { id: "game", label: "🎮 ゲーム・読書" },
-          { id: "nature", label: "⛰️ 自然・温泉" }
+          { id: "sleep", label: { ja: "🛌 昼まで寝る・家", en: "🛌 Sleep In & Home" } },
+          { id: "drive", label: { ja: "🚗 ドライブ・散歩", en: "🚗 Drives & Walks" } },
+          { id: "movie", label: { ja: "🎬 映画・動画", en: "🎬 Movies & Shows" } },
+          { id: "shop", label: { ja: "🛍️ 買い物・街歩き", en: "🛍️ Shopping & Strolls" } },
+          { id: "game", label: { ja: "🎮 ゲーム・読書", en: "🎮 Games & Reading" } },
+          { id: "nature", label: { ja: "⛰️ 自然・温泉", en: "⛰️ Nature & Hot Springs" } }
         ],
-        defaultTopic: "「次の休みが丸一日あったら、朝起きて最初に何をしたいですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「次の休みが丸一日あったら、朝起きて最初に何をしたいですか？」と聞いてみてください！",
+          en: "Ask: \"If you had a whole free day tomorrow, what's the first thing you'd do?\""
+        }
       },
       culture: {
-        label: "🎧 音楽・エンタメ",
+        label: { ja: "🎧 音楽・エンタメ", en: "🎧 Music & Pop Culture" },
         items: [
-          { id: "jpop", label: "🎵 J-POP・バンド" },
-          { id: "anime", label: "✨ アニメ・漫画" },
-          { id: "radio", label: "📻 ラジオ・音声配信" },
-          { id: "photo", label: "📷 写真・カメラ" },
-          { id: "live", label: "🎤 ライブ・フェス" },
-          { id: "retro", label: "📼 レトロ・昔の曲" }
+          { id: "jpop", label: { ja: "🎵 J-POP・バンド", en: "🎵 J-Pop & Bands" } },
+          { id: "anime", label: { ja: "✨ アニメ・漫画", en: "✨ Anime & Manga" } },
+          { id: "radio", label: { ja: "📻 ラジオ・音声配信", en: "📻 Radio & Podcasts" } },
+          { id: "photo", label: { ja: "📷 写真・カメラ", en: "📷 Photos & Cameras" } },
+          { id: "live", label: { ja: "🎤 ライブ・フェス", en: "🎤 Live Gigs & Fests" } },
+          { id: "retro", label: { ja: "📼 レトロ・昔の曲", en: "📼 Retro & Throwbacks" } }
         ],
-        defaultTopic: "「移動中や作業中によく聴く曲や作品があれば、1つ教えてください！」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「移動中や作業中によく聴く曲や作品があれば、1つ教えてください！」と聞いてみてください！",
+          en: "Ask: \"What's one song or show you love putting on while commuting or relaxing?\""
+        }
       },
       season: {
-        label: "🌸 好きな季節・イベント",
+        label: { ja: "🌸 好きな季節・イベント", en: "🌸 Seasons & Events" },
         items: [
-          { id: "spring", label: "🌸 春・お花見" },
-          { id: "summer", label: "🎆 夏・花火・海" },
-          { id: "autumn", label: "🍁 秋・紅葉・食欲" },
-          { id: "winter", label: "❄️ 冬・イルミ・こたつ" },
-          { id: "festival", label: "🏮 お祭り・文化祭" },
-          { id: "countdown", label: "🎍 年末年始・初詣" }
+          { id: "spring", label: { ja: "🌸 春・お花見", en: "🌸 Spring & Blossoms" } },
+          { id: "summer", label: { ja: "🎆 夏・花火・海", en: "🎆 Summer & Fireworks" } },
+          { id: "autumn", label: { ja: "🍁 秋・紅葉・食欲", en: "🍁 Autumn & Fall Treats" } },
+          { id: "winter", label: { ja: "❄️ 冬・イルミ・こたつ", en: "❄️ Winter & Lights" } },
+          { id: "festival", label: { ja: "🏮 お祭り・文化祭", en: "🏮 Local Festivals" } },
+          { id: "countdown", label: { ja: "🎍 年末年始・初詣", en: "🎍 New Year Vibes" } }
         ],
-        defaultTopic: "「1年でいちばん好きな季節とその理由を教えてください！」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「1年でいちばん好きな季節とその理由を教えてください！」と聞いてみてください！",
+          en: "Ask: \"Which season is your favorite and why?\""
+        }
       },
       school: {
-        label: "📚 学校・勉強・部活",
+        label: { ja: "📚 学校・勉強・部活", en: "📚 School & Daily Routine" },
         items: [
-          { id: "morning", label: "🌅 朝型・通学時間" },
-          { id: "lunch", label: "🍱 お昼休み・学食" },
-          { id: "club", label: "🏃 運動部・体を動かす" },
-          { id: "artclub", label: "🎨 文化部・創作" },
-          { id: "focus", label: "✏️ 集中してコツコツ" },
-          { id: "afterschool", label: "🏫 放課後まったり" }
+          { id: "morning", label: { ja: "🌅 朝型・通学時間", en: "🌅 Morning Commute" } },
+          { id: "lunch", label: { ja: "🍱 お昼休み・学食", en: "🍱 Lunch Break" } },
+          { id: "club", label: { ja: "🏃 運動部・体を動かす", en: "🏃 Sports & Moving" } },
+          { id: "artclub", label: { ja: "🎨 文化部・創作", en: "🎨 Arts & Making" } },
+          { id: "focus", label: { ja: "✏️ 集中してコツコツ", en: "✏️ Steady Focus" } },
+          { id: "afterschool", label: { ja: "🏫 放課後まったり", en: "🏫 After-School Chill" } }
         ],
-        defaultTopic: "「学校や日課の中で、一番好きな時間帯やちょっとした楽しみは何ですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「学校や日課の中で、一番好きな時間帯やちょっとした楽しみは何ですか？」と聞いてみてください！",
+          en: "Ask: \"What part of your daily routine do you enjoy the most?\""
+        }
       },
       oshi: {
-        label: "🌟 推し活・ハマりもの",
+        label: { ja: "🌟 推し活・ハマりもの", en: "🌟 Favorites & Fandoms" },
         items: [
-          { id: "idol", label: "💖 アイドル・グループ" },
-          { id: "voiceactor", label: "🎙️ 声優・クリエイター" },
-          { id: "goods", label: "🧸 グッズ・コレクション" },
-          { id: "fanart", label: "🖍️ イラスト・応援" },
-          { id: "world", label: "🗺️ 世界観・考察" },
-          { id: "casual", label: "😊 ゆるく気ままに" }
+          { id: "idol", label: { ja: "💖 アイドル・グループ", en: "💖 Groups & Artists" } },
+          { id: "voiceactor", label: { ja: "🎙️ 声優・クリエイター", en: "🎙️ Creators & VAs" } },
+          { id: "goods", label: { ja: "🧸 グッズ・コレクション", en: "🧸 Merch & Collectibles" } },
+          { id: "fanart", label: { ja: "🖍️ イラスト・応援", en: "🖍️ Fan Art & Cheer" } },
+          { id: "world", label: { ja: "🗺️ 世界観・考察", en: "🗺️ Lore & Theories" } },
+          { id: "casual", label: { ja: "😊 ゆるく気ままに", en: "😊 Casual Enjoyment" } }
         ],
-        defaultTopic: "「最近『これ好きだな〜』と推しているものやハマっていることはありますか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「最近『これ好きだな〜』と推しているものやハマっていることはありますか？」と聞いてみてください！",
+          en: "Ask: \"Anything you've been cheering for or getting into lately?\""
+        }
       },
       travel: {
-        label: "✈️ 旅行・おでかけスタイル",
+        label: { ja: "✈️ 旅行・おでかけスタイル", en: "✈️ Travel Style" },
         items: [
-          { id: "plan", label: "🗺️ しっかり計画派" },
-          { id: "noplan", label: "🍃 ノープラン気まま派" },
-          { id: "gourmet", label: "🍡 ご当地グルメ目的" },
-          { id: "sight", label: "🏯 観光スポット巡り" },
-          { id: "hotel", label: "🏨 ホテル・宿くつろぎ" },
-          { id: "daytrip", label: "🚆 日帰りサクッと旅" }
+          { id: "plan", label: { ja: "🗺️ しっかり計画派", en: "🗺️ Detailed Planner" } },
+          { id: "noplan", label: { ja: "🍃 ノープラン気まま派", en: "🍃 Spontaneous" } },
+          { id: "gourmet", label: { ja: "🍡 ご当地グルメ目的", en: "🍡 Local Food Quest" } },
+          { id: "sight", label: { ja: "🏯 観光スポット巡り", en: "🏯 Sightseeing" } },
+          { id: "hotel", label: { ja: "🏨 ホテル・宿くつろぎ", en: "🏨 Cozy Stay" } },
+          { id: "daytrip", label: { ja: "🚆 日帰りサクッと旅", en: "🚆 Quick Day Trip" } }
         ],
-        defaultTopic: "「今すぐどこかに旅行できるとしたら、どんな旅をしてみたいですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「今すぐどこかに旅行できるとしたら、どんな旅をしてみたいですか？」と聞いてみてください！",
+          en: "Ask: \"If you could take a trip right now, what kind of getaway would it be?\""
+        }
       },
       media: {
-        label: "📱 動画・SNS・アプリ",
+        label: { ja: "📱 動画・SNS・アプリ", en: "📱 Videos & Apps" },
         items: [
-          { id: "shortmovie", label: "📲 ショート動画" },
-          { id: "longmovie", label: "📺 長編動画・配信" },
-          { id: "photoapp", label: "🖼️ 写真・アルバム系" },
-          { id: "text", label: "📝 メモ・日記・読み物" },
-          { id: "puzzle", label: "🧩 パズル・脳トレ系" },
-          { id: "digitaldetox", label: "🌿 スマホ控えめ派" }
+          { id: "shortmovie", label: { ja: "📲 ショート動画", en: "📲 Short Videos" } },
+          { id: "longmovie", label: { ja: "📺 長編動画・配信", en: "📺 Long Streams" } },
+          { id: "photoapp", label: { ja: "🖼️ 写真・アルバム系", en: "🖼️ Photo Albums" } },
+          { id: "text", label: { ja: "📝 メモ・日記・読み物", en: "📝 Notes & Reads" } },
+          { id: "puzzle", label: { ja: "🧩 パズル・脳トレ系", en: "🧩 Puzzles & Brainteasers" } },
+          { id: "digitaldetox", label: { ja: "🌿 スマホ控えめ派", en: "🌿 Screen-Light" } }
         ],
-        defaultTopic: "「つい開いてしまうアプリや、最近おもしろかった動画のジャンルは何ですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「つい開いてしまうアプリや、最近おもしろかった動画のジャンルは何ですか？」と聞いてみてください！",
+          en: "Ask: \"What apps or video genres do you reach for most often?\""
+        }
       },
       style: {
-        label: "🧢 ファッション・持ち物",
+        label: { ja: "🧢 ファッション・持ち物", en: "🧢 Style & Everyday Carry" },
         items: [
-          { id: "casual", label: "👕 カジュアル・動きやすさ" },
-          { id: "monotone", label: "🖤 モノトーン・シンプル" },
-          { id: "colorful", label: "🌈 カラフル・アクセント" },
-          { id: "bag", label: "🎒 大きめバッグ安心派" },
-          { id: "minimal", label: "👜 ミニマル・身軽派" },
-          { id: "scent", label: "🫧 香り・リップ・ケア" }
+          { id: "casual", label: { ja: "👕 カジュアル・動きやすさ", en: "👕 Casual & Comfy" } },
+          { id: "monotone", label: { ja: "🖤 モノトーン・シンプル", en: "🖤 Monochrome" } },
+          { id: "colorful", label: { ja: "🌈 カラフル・アクセント", en: "🌈 Bold & Colorful" } },
+          { id: "bag", label: { ja: "🎒 大きめバッグ安心派", en: "🎒 Big Bag Ready" } },
+          { id: "minimal", label: { ja: "👜 ミニマル・身軽派", en: "👜 Travel Light" } },
+          { id: "scent", label: { ja: "🫧 香り・リップ・ケア", en: "🫧 Lip Balm & Scents" } }
         ],
-        defaultTopic: "「出かけるときに『これだけは絶対忘れない！』という必需品は何ですか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「出かけるときに『これだけは絶対忘れない！』という必需品は何ですか？」と聞いてみてください！",
+          en: "Ask: \"What's one item you never leave home without?\""
+        }
       },
       dream: {
-        label: "🚀 将来の夢・やってみたいこと",
+        label: { ja: "🚀 将来の夢・やってみたいこと", en: "🚀 Goals & Bucket List" },
         items: [
-          { id: "skill", label: "💡 新しいスキル習得" },
-          { id: "abroad", label: "🌏 海外に行ってみたい" },
-          { id: "create", label: "🛠️ 何かを作ってみたい" },
-          { id: "job", label: "💼 気になる仕事・業界" },
-          { id: "health", label: "🏃 元気に楽しく暮らす" },
-          { id: "step", label: "🌱 まずは目の前の一歩" }
+          { id: "skill", label: { ja: "💡 新しいスキル習得", en: "💡 Learn a New Skill" } },
+          { id: "abroad", label: { ja: "🌏 海外に行ってみたい", en: "🌏 Visit Abroad" } },
+          { id: "create", label: { ja: "🛠️ 何かを作ってみたい", en: "🛠️ Build or Create" } },
+          { id: "job", label: { ja: "💼 気になる仕事・業界", en: "💼 Interesting Careers" } },
+          { id: "health", label: { ja: "🏃 元気に楽しく暮らす", en: "🏃 Stay Active & Happy" } },
+          { id: "step", label: { ja: "🌱 まずは目の前の一歩", en: "🌱 Small Next Steps" } }
         ],
-        defaultTopic: "「これから挑戦してみたいことや、ちょっと気になっている目標はありますか？」と聞いてみてください！"
+        defaultTopic: {
+          ja: "「これから挑戦してみたいことや、ちょっと気になっている目標はありますか？」と聞いてみてください！",
+          en: "Ask: \"Is there a skill or goal you're curious about trying next?\""
+        }
       }
     };
 
     const VOICE_TOPICS = [
       {
-        keywords: ["学校", "授業", "テスト", "部活", "先生", "課題"],
-        mood: "学園・日常トーク",
-        topic: "「今の時期、一番楽しみなイベントやちょっとした息抜きは何ですか？」"
+        keywords: ["学校", "授業", "テスト", "部活", "先生", "課題", "school", "class", "test", "club"],
+        mood: { ja: "学園・日常トーク", en: "School & Daily Life" },
+        topic: {
+          ja: "「今の時期、一番楽しみなイベントやちょっとした息抜きは何ですか？」",
+          en: "\"What's a small break or upcoming event you're looking forward to right now?\""
+        }
       },
       {
-        keywords: ["旅行", "駅", "電車", "バス", "どこ", "行く", "休み"],
-        mood: "おでかけ・旅トーク",
-        topic: "「日帰りでふらっと行くなら、海・山・街のどこが一番気になりますか？」"
+        keywords: ["旅行", "駅", "電車", "バス", "どこ", "行く", "休み", "trip", "travel", "train", "go"],
+        mood: { ja: "おでかけ・旅トーク", en: "Outings & Travel" },
+        topic: {
+          ja: "「日帰りでふらっと行くなら、海・山・街のどこが一番気になりますか？」",
+          en: "\"For a spontaneous day trip, would you lean toward the coast, mountains, or town?\""
+        }
       },
       {
-        keywords: ["食べ", "ご飯", "ランチ", "飲み", "好き", "おいしい", "甘い"],
-        mood: "グルメ・好みトーク",
-        topic: "「コンビニや自販機で見つけるとつい買ってしまう定番アイテムはありますか？」"
+        keywords: ["食べ", "ご飯", "ランチ", "飲み", "好き", "おいしい", "甘い", "food", "eat", "lunch", "coffee", "sweet"],
+        mood: { ja: "グルメ・好みトーク", en: "Food & Taste" },
+        topic: {
+          ja: "「コンビニや自販機で見つけるとつい買ってしまう定番アイテムはありますか？」",
+          en: "\"What's a convenience store or drink staple you always end up grabbing?\""
+        }
       }
     ];
 
-    const VOICE_DEMOS = [
-      "「最近さ、休みの日にふらっとカフェとか行く？」「行く行く！甘いものつい頼んじゃうんだよね」",
-      "「次の連休どこか行きたい場所ある？」「日帰りでもいいから自然とか景色がきれいなところ行きたいな」",
-      "「テストとか課題終わったあとの解放感すごいよね」「わかる、一気に好きな動画とか見たくなる」"
-    ];
+    const VOICE_DEMOS = {
+      ja: [
+        "「最近さ、休みの日にふらっとカフェとか行く？」「行く行く！甘いものつい頼んじゃうんだよね」",
+        "「次の連休どこか行きたい場所ある？」「日帰りでもいいから自然とか景色がきれいなところ行きたいな」",
+        "「テストとか課題終わったあとの解放感すごいよね」「わかる、一気に好きな動画とか見たくなる」"
+      ],
+      en: [
+        "\"Do you ever stop by a cafe on days off?\" \"Yes! I always end up ordering something sweet.\"",
+        "\"Any places you'd love to visit on a break?\" \"Even a day trip somewhere scenic sounds great.\"",
+        "\"Finishing big assignments feels so good.\" \"Totally—I want to catch up on shows right away.\""
+      ]
+    };
 
     const GAMES = {
       choice: {
         duration: 30,
         items: [
           {
-            prompt: "究極の二択！どっちを選ぶ？",
-            a: "一生「夏」だけ",
-            b: "一生「冬」だけ",
-            follow: "理由を10秒ずつ言い合ってみましょう！"
+            prompt: { ja: "究極の二択！どっちを選ぶ？", en: "Would You Rather?" },
+            a: { ja: "一生「夏」だけ", en: "Endless Summer" },
+            b: { ja: "一生「冬」だけ", en: "Endless Winter" },
+            follow: { ja: "理由を10秒ずつ言い合ってみましょう！", en: "Share why you picked it in 10 seconds each!" }
           },
           {
-            prompt: "究極の二択！どっちを選ぶ？",
-            a: "毎朝パン派",
-            b: "毎朝ごはん派",
-            follow: "お気に入りの具やトッピングも教えてみてください！"
+            prompt: { ja: "究極の二択！どっちを選ぶ？", en: "Would You Rather?" },
+            a: { ja: "毎朝パン派", en: "Toast Every Morning" },
+            b: { ja: "毎朝ごはん派", en: "Rice Every Morning" },
+            follow: { ja: "お気に入りの具やトッピングも教えてみてください！", en: "Tell each other your favorite toppings!" }
           },
           {
-            prompt: "究極の二択！どっちを選ぶ？",
-            a: "タイムマシンで過去へ",
-            b: "タイムマシンで未来へ",
-            follow: "「もし行けたら何を見たい？」と質問してみましょう！"
+            prompt: { ja: "究極の二択！どっちを選ぶ？", en: "Would You Rather?" },
+            a: { ja: "タイムマシンで過去へ", en: "Travel to the Past" },
+            b: { ja: "タイムマシンで未来へ", en: "Travel to the Future" },
+            follow: { ja: "「もし行けたら何を見たい？」と質問してみましょう！", en: "Ask: \"What would you check out first?\"" }
           }
         ]
       },
@@ -901,25 +1149,43 @@
         duration: 10,
         items: [
           {
-            prompt: "10秒ミニクイズ！日本の世界自然遺産ではないのはどれ？",
-            a: "屋久島",
-            b: "富士山",
+            prompt: {
+              ja: "10秒ミニクイズ！日本の世界自然遺産ではないのはどれ？",
+              en: "10s Quiz: Which is NOT a UNESCO Natural Heritage site in Japan?"
+            },
+            a: { ja: "屋久島", en: "Yakushima" },
+            b: { ja: "富士山", en: "Mt. Fuji" },
             answer: "b",
-            explain: "富士山は「世界文化遺産」です！意外だった方へ一言どうぞ。"
+            explain: {
+              ja: "富士山は「世界文化遺産」です！意外だった方へ一言どうぞ。",
+              en: "Mt. Fuji is inscribed as a Cultural Heritage site! Share your reaction."
+            }
           },
           {
-            prompt: "10秒ミニクイズ！トマトは野菜？果物？",
-            a: "園芸上は「野菜」",
-            b: "植物学上は「果物」",
+            prompt: {
+              ja: "10秒ミニクイズ！トマトは野菜？果物？",
+              en: "10s Quiz: Culinary-wise, a tomato is treated as a..."
+            },
+            a: { ja: "園芸上は「野菜」", en: "Vegetable" },
+            b: { ja: "植物学上は「果物」", en: "Fruit" },
             answer: "a",
-            explain: "農林水産省や園芸の分類では「野菜」に区分されます！"
+            explain: {
+              ja: "農林水産省や園芸の分類では「野菜」に区分されます！",
+              en: "In cooking and agricultural guidelines, tomatoes are classified as vegetables."
+            }
           },
           {
-            prompt: "10秒ミニクイズ！ペンギンがもともと生息していないのは？",
-            a: "南極周辺",
-            b: "北極周辺",
+            prompt: {
+              ja: "10秒ミニクイズ！ペンギンがもともと生息していないのは？",
+              en: "10s Quiz: Where are wild penguins NOT native?"
+            },
+            a: { ja: "南極周辺", en: "Near Antarctica" },
+            b: { ja: "北極周辺", en: "Near the Arctic" },
             answer: "b",
-            explain: "野生のペンギンは基本的に南半球に生息しており、北極にはいません！"
+            explain: {
+              ja: "野生のペンギンは基本的に南半球に生息しており、北極にはいません！",
+              en: "Wild penguins live in the Southern Hemisphere—not the Arctic."
+            }
           }
         ]
       },
@@ -927,22 +1193,22 @@
         duration: 30,
         items: [
           {
-            prompt: "連想お題：「旅行」と聞いて思い浮かぶものは？",
-            a: "📸 思い出の写真",
-            b: "🍱 ご当地グルメ",
-            follow: "お互いの選んだ理由をシェアしてみましょう！"
+            prompt: { ja: "連想お題：「旅行」と聞いて思い浮かぶものは？", en: "Word Match: \"Travel\" brings to mind..." },
+            a: { ja: "📸 思い出の写真", en: "📸 Photo Memories" },
+            b: { ja: "🍱 ご当地グルメ", en: "🍱 Local Food" },
+            follow: { ja: "お互いの選んだ理由をシェアしてみましょう！", en: "Share why that came to mind first!" }
           },
           {
-            prompt: "連想お題：「雨の日」にやりたくなることは？",
-            a: "☕ 室内でまったり",
-            b: "☔ 傘さしてお散歩",
-            follow: "雨の日のちょっとした楽しみ方を聞いてみましょう！"
+            prompt: { ja: "連想お題：「雨の日」にやりたくなることは？", en: "Word Match: On a \"Rainy Day\"..." },
+            a: { ja: "☕ 室内でまったり", en: "☕ Cozy Indoors" },
+            b: { ja: "☔ 傘さしてお散歩", en: "☔ Walk with Umbrella" },
+            follow: { ja: "雨の日のちょっとした楽しみ方を聞いてみましょう！", en: "Ask how the other likes to spend rainy days!" }
           },
           {
-            prompt: "連想お題：「放課後・休日」と聞いて思い浮かぶものは？",
-            a: "🍦 寄り道スイーツ",
-            b: "🎧 音楽と散歩",
-            follow: "「つい寄り道しちゃう場所」を教え合ってみましょう！"
+            prompt: { ja: "連想お題：「放課後・休日」と聞いて思い浮かぶものは？", en: "Word Match: \"After School / Day Off\"..." },
+            a: { ja: "🍦 寄り道スイーツ", en: "🍦 Sweet Detour" },
+            b: { ja: "🎧 音楽と散歩", en: "🎧 Music & Walk" },
+            follow: { ja: "「つい寄り道しちゃう場所」を教え合ってみましょう！", en: "Trade your favorite spots to stop by!" }
           }
         ]
       }
@@ -950,39 +1216,52 @@
 
     const QUIZ_QUESTIONS = [
       {
-        q: "Q1. 新しいお店や場所に行くときは？",
-        optA: "事前にしっかり調べる",
-        optB: "現地で気ままに決める"
+        q: { ja: "Q1. 新しいお店や場所に行くときは？", en: "Q1. Visiting a new place?" },
+        optA: { ja: "事前にしっかり調べる", en: "Plan ahead" },
+        optB: { ja: "現地で気ままに決める", en: "Go with the flow" }
       },
       {
-        q: "Q2. 話しかけられたときのリアクションは？",
-        optA: "ニコッと笑顔で即答",
-        optB: "ちょっと考えてから丁寧"
+        q: { ja: "Q2. 話しかけられたときのリアクションは？", en: "Q2. When someone starts chatting?" },
+        optA: { ja: "ニコッと笑顔で即答", en: "Warm smile & quick reply" },
+        optB: { ja: "ちょっと考えてから丁寧", en: "Thoughtful & calm" }
       },
       {
-        q: "Q3. 休日のエネルギーチャージ法は？",
-        optA: "人と話したり外に出る",
-        optB: "1人の時間で心を整える"
+        q: { ja: "Q3. 休日のエネルギーチャージ法は？", en: "Q3. How do you recharge on days off?" },
+        optA: { ja: "人と話したり外に出る", en: "Out & chatting" },
+        optB: { ja: "1人の時間で心を整える", en: "Quiet solo time" }
       },
       {
-        q: "Q4. 気になる話題が出たら？",
-        optA: "「それ気になる！」と深掘り",
-        optB: "「へぇ〜！」と楽しく共感"
+        q: { ja: "Q4. 気になる話題が出たら？", en: "Q4. When an interesting topic pops up?" },
+        optA: { ja: "「それ気になる！」と深掘り", en: "Dive into details" },
+        optB: { ja: "「へぇ〜！」と楽しく共感", en: "Enjoy & empathize" }
       }
     ];
 
-    const RESCUE_TOPICS = [
-      "「最近、ちょっと笑った出来事やクスッとしたことってありますか？」",
-      "「子どもの頃、好きだった遊びやアニメ・お菓子は何でしたか？」",
-      "「今日ここまで来る途中で、何か印象に残った風景や人はいましたか？」",
-      "「100万円もらったら、まず何に使いたいですか？（貯金・旅行・買い物など）」",
-      "「朝型ですか？夜型ですか？今いちばん眠い時間帯はいつですか？」",
-      "「最近『これ買ってよかった！』『これ便利だった』と思うものはありますか？」"
-    ];
+    const RESCUE_TOPICS = {
+      ja: [
+        "「最近、ちょっと笑った出来事やクスッとしたことってありますか？」",
+        "「子どもの頃、好きだった遊びやアニメ・お菓子は何でしたか？」",
+        "「今日ここまで来る途中で、何か印象に残った風景や人はいましたか？」",
+        "「100万円もらったら、まず何に使いたいですか？（貯金・旅行・買い物など）」",
+        "「朝型ですか？夜型ですか？今いちばん眠い時間帯はいつですか？」",
+        "「最近『これ買ってよかった！』『これ便利だった』と思うものはありますか？」"
+      ],
+      en: [
+        "\"What's something small that made you smile or laugh recently?\"",
+        "\"What games, shows, or snacks did you love as a kid?\"",
+        "\"Did you notice anything interesting on your way here today?\"",
+        "\"If you got a bonus to spend right away, what would you go for first?\"",
+        "\"Are you more of a morning person or night owl?\"",
+        "\"What's a handy item or purchase you've liked lately?\""
+      ]
+    };
 
     /* =========================
        状態管理
        ========================= */
+    let currentLang = "ja";
+    let currentViewName = "home";
+
     let currentCategoryKey = Object.keys(CATEGORIES)[0];
     let selectedA = [];
     let selectedB = [];
@@ -1001,10 +1280,92 @@
     let quizAnswersA = {};
     let quizAnswersB = {};
 
+    function t() {
+      return UI_TEXT[currentLang];
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.title = t().docTitle;
+      document.getElementById("lang-ja").classList.toggle("active", lang === "ja");
+      document.getElementById("lang-en").classList.toggle("active", lang === "en");
+
+      applyStaticTranslations();
+      initCommon();
+      renderGameStage();
+      updateGameTimerLabel();
+      initQuiz();
+      if (document.getElementById("rescue-modal").classList.contains("open")) {
+        drawRescueTopic();
+      }
+    }
+
+    function applyStaticTranslations() {
+      const u = t();
+      document.getElementById("badge-no-reg").textContent = u.badgeNoReg;
+      document.getElementById("brand-sub").textContent = u.brandSub;
+      document.getElementById("btn-home-mini").textContent = u.homeBtn;
+
+      document.getElementById("hero-title").textContent = u.heroTitle;
+      document.getElementById("hero-desc").textContent = u.heroDesc;
+      document.getElementById("menu-common-name").textContent = u.menuCommonName;
+      document.getElementById("menu-common-text").textContent = u.menuCommonText;
+      document.getElementById("menu-voice-name").textContent = u.menuVoiceName;
+      document.getElementById("menu-voice-text").textContent = u.menuVoiceText;
+      document.getElementById("menu-game-name").textContent = u.menuGameName;
+      document.getElementById("menu-game-text").textContent = u.menuGameText;
+      document.getElementById("menu-quiz-name").textContent = u.menuQuizName;
+      document.getElementById("menu-quiz-text").textContent = u.menuQuizText;
+      document.getElementById("privacy-note").innerHTML = u.privacyHtml;
+
+      document.getElementById("common-title").textContent = u.commonTitle;
+      document.getElementById("common-desc").textContent = u.commonDesc;
+      document.getElementById("label-a-common").textContent = u.playerA;
+      document.getElementById("label-b-common").textContent = u.playerB;
+      document.getElementById("btn-analyze-common").textContent = u.analyzeCommon;
+      document.getElementById("btn-reset-common").textContent = u.resetCommon;
+      document.getElementById("btn-rescue-common").textContent = u.rescueCommon;
+
+      document.getElementById("voice-title").textContent = u.voiceTitle;
+      document.getElementById("voice-desc").textContent = u.voiceDesc;
+      document.getElementById("dur-10").textContent = u.dur10;
+      document.getElementById("dur-30").textContent = u.dur30;
+      document.getElementById("voice-timer").textContent = `${voiceDuration}${u.secSuffix}`;
+      document.getElementById("btn-voice-start").textContent = u.voiceStart;
+      document.getElementById("btn-voice-demo").textContent = u.voiceDemo;
+      document.getElementById("voice-status").textContent = u.voiceIdle;
+      document.getElementById("voice-transcript").textContent = u.voiceTranscriptPlaceholder;
+
+      document.getElementById("game-title").textContent = u.gameTitle;
+      document.getElementById("game-desc").textContent = u.gameDesc;
+      document.getElementById("gtype-choice").textContent = u.gtypeChoice;
+      document.getElementById("gtype-quiz").textContent = u.gtypeQuiz;
+      document.getElementById("gtype-word").textContent = u.gtypeWord;
+      document.getElementById("btn-game-restart").textContent = u.gameRestart;
+      document.getElementById("btn-game-next").textContent = u.gameNext;
+
+      document.getElementById("quiz-title").textContent = u.quizTitle;
+      document.getElementById("quiz-desc").textContent = u.quizDesc;
+      document.getElementById("btn-quiz-result").textContent = u.showQuizResult;
+
+      document.getElementById("rescue-modal-title").textContent = u.rescueModalTitle;
+      document.getElementById("btn-rescue-close").textContent = u.rescueClose;
+      document.getElementById("rescue-modal-desc").textContent = u.rescueModalDesc;
+      document.getElementById("btn-rescue-next").textContent = u.rescueNext;
+
+      document.getElementById("nav-common-label").textContent = u.navCommon;
+      document.getElementById("nav-voice-label").textContent = u.navVoice;
+      document.getElementById("nav-rescue-label").textContent = u.navRescue;
+      document.getElementById("nav-game-label").textContent = u.navGame;
+      document.getElementById("nav-quiz-label").textContent = u.navQuiz;
+    }
+
     /* =========================
        画面切り替え
        ========================= */
     function switchView(viewName) {
+      currentViewName = viewName;
       const views = ["home", "common", "voice", "game", "quiz"];
       views.forEach((v) => {
         document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
@@ -1033,7 +1394,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "pill-btn" + (key === currentCategoryKey ? " active" : "");
-        btn.textContent = cat.label;
+        btn.textContent = cat.label[currentLang];
         btn.onclick = () => {
           currentCategoryKey = key;
           selectedA = [];
@@ -1048,6 +1409,7 @@
 
     function renderCommonChoices() {
       const cat = CATEGORIES[currentCategoryKey];
+      const u = t();
       const boxA = document.getElementById("choices-a");
       const boxB = document.getElementById("choices-b");
       boxA.innerHTML = "";
@@ -1058,7 +1420,7 @@
         btnA.type = "button";
         const isSelA = selectedA.includes(item.id);
         btnA.className = "choice-btn" + (isSelA ? " selected" : "");
-        btnA.textContent = item.label;
+        btnA.textContent = item.label[currentLang];
         btnA.onclick = () => togglePick("A", item.id);
         boxA.appendChild(btnA);
 
@@ -1066,16 +1428,16 @@
         btnB.type = "button";
         const isSelB = selectedB.includes(item.id);
         btnB.className = "choice-btn" + (isSelB ? " selected" : "");
-        btnB.textContent = item.label;
+        btnB.textContent = item.label[currentLang];
         btnB.onclick = () => togglePick("B", item.id);
         boxB.appendChild(btnB);
       });
 
       const turnA = document.getElementById("turn-a");
       const turnB = document.getElementById("turn-b");
-      turnA.textContent = selectedA.length > 0 ? `選択中 (${selectedA.length}/2)` : "Aさんの番";
+      turnA.textContent = selectedA.length > 0 ? `${u.turnPrefix} (${selectedA.length}/2)` : u.turnEmptyA;
       turnA.classList.toggle("done", selectedA.length > 0);
-      turnB.textContent = selectedB.length > 0 ? `選択中 (${selectedB.length}/2)` : "Bさんの番";
+      turnB.textContent = selectedB.length > 0 ? `${u.turnPrefix} (${selectedB.length}/2)` : u.turnEmptyB;
       turnB.classList.toggle("done", selectedB.length > 0);
 
       document.getElementById("btn-analyze-common").disabled = !(selectedA.length > 0 && selectedB.length > 0);
@@ -1102,39 +1464,52 @@
 
     function analyzeCommon() {
       const cat = CATEGORIES[currentCategoryKey];
+      const u = t();
       const itemMap = Object.fromEntries(cat.items.map((i) => [i.id, i]));
       const matches = selectedA.filter((id) => selectedB.includes(id)).map((id) => itemMap[id]);
 
-      const aLabels = selectedA.map((id) => itemMap[id].label).join("・");
-      const bLabels = selectedB.map((id) => itemMap[id].label).join("・");
+      const sep = currentLang === "ja" ? "・" : " / ";
+      const aLabels = selectedA.map((id) => itemMap[id].label[currentLang]).join(sep);
+      const bLabels = selectedB.map((id) => itemMap[id].label[currentLang]).join(sep);
 
       let headline = "";
       let detail = "";
-      let topic = cat.defaultTopic;
+      let topic = cat.defaultTopic[currentLang];
       let boxClass = "result-box warm";
 
       if (matches.length > 0) {
         boxClass = "result-box";
-        const matchNames = matches.map((m) => m.label).join(" & ");
-        headline = `🎉 共通点ゲット！${matchNames}`;
-        detail = `2人とも「${matchNames}」にピンときました！最初から息ぴったりですね。`;
-        topic = `「${matchNames}」のどんなところが好きですか？お気に入りポイントを教え合ってみましょう！`;
+        const matchNames = matches.map((m) => m.label[currentLang]).join(" & ");
+        if (currentLang === "ja") {
+          headline = `🎉 共通点ゲット！${matchNames}`;
+          detail = `2人とも「${matchNames}」にピンときました！最初から息ぴったりですね。`;
+          topic = `「${matchNames}」のどんなところが好きですか？お気に入りポイントを教え合ってみましょう！`;
+        } else {
+          headline = `🎉 Shared pick: ${matchNames}!`;
+          detail = `You both tapped ${matchNames}—an instant connection to build on.`;
+          topic = `What do you love most about ${matchNames}? Trade your favorites!`;
+        }
       } else {
-        headline = `🌈 それぞれの個性がキラリ！`;
-        detail = `Aさんは「${aLabels}」、Bさんは「${bLabels}」を選択！違う視点だからこそ新しい発見が生まれます。`;
+        if (currentLang === "ja") {
+          headline = "🌈 それぞれの個性がキラリ！";
+          detail = `Aさんは「${aLabels}」、Bさんは「${bLabels}」を選択！違う視点だからこそ新しい発見が生まれます。`;
+        } else {
+          headline = "🌈 Different picks, fresh perspectives!";
+          detail = `Person A picked ${aLabels} and Person B picked ${bLabels}—great contrast for fun questions.`;
+        }
         const pairKey1 = `${selectedA[0]}+${selectedB[0]}`;
         const pairKey2 = `${selectedB[0]}+${selectedA[0]}`;
         if (cat.pairTopics && (cat.pairTopics[pairKey1] || cat.pairTopics[pairKey2])) {
-          topic = cat.pairTopics[pairKey1] || cat.pairTopics[pairKey2];
+          topic = (cat.pairTopics[pairKey1] || cat.pairTopics[pairKey2])[currentLang];
         }
       }
 
       document.getElementById("common-result").innerHTML = `
         <div class="${boxClass}">
-          <span class="match-badge">AI分析コメント</span>
+          <span class="match-badge">${u.aiCommentBadge}</span>
           <div style="font-weight:800; font-size:1.04rem; margin-bottom:4px;">${headline}</div>
           <div style="font-size:0.9rem;">${detail}</div>
-          <div class="topic-quote">💬 おすすめトーク：${topic}</div>
+          <div class="topic-quote">💬 ${u.recTopicPrefix}：${topic}</div>
         </div>
       `;
     }
@@ -1146,19 +1521,21 @@
       voiceDuration = sec;
       document.getElementById("dur-10").classList.toggle("active", sec === 10);
       document.getElementById("dur-30").classList.toggle("active", sec === 30);
-      document.getElementById("voice-timer").textContent = `${sec}秒`;
+      document.getElementById("voice-timer").textContent = `${sec}${t().secSuffix}`;
     }
 
     function startVoiceSession() {
       stopVoiceSession();
+      const u = t();
+      const demos = VOICE_DEMOS[currentLang];
       let left = voiceDuration;
       const timerEl = document.getElementById("voice-timer");
       const statusEl = document.getElementById("voice-status");
       const transcriptEl = document.getElementById("voice-transcript");
 
-      timerEl.textContent = `${left}秒`;
-      statusEl.textContent = "🎙️ 会話を聞いています…（終了後にテーマを生成します）";
-      transcriptEl.textContent = "音声を解析中…";
+      timerEl.textContent = `${left}${u.secSuffix}`;
+      statusEl.textContent = u.voiceListening;
+      transcriptEl.textContent = u.voiceParsing;
 
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       let capturedText = "";
@@ -1166,7 +1543,7 @@
       if (SpeechRec) {
         try {
           recognitionInstance = new SpeechRec();
-          recognitionInstance.lang = "ja-JP";
+          recognitionInstance.lang = currentLang === "ja" ? "ja-JP" : "en-US";
           recognitionInstance.interimResults = true;
           recognitionInstance.continuous = true;
           recognitionInstance.onresult = (event) => {
@@ -1181,25 +1558,25 @@
           };
           recognitionInstance.onerror = () => {
             if (!capturedText) {
-              capturedText = VOICE_DEMOS[Math.floor(Math.random() * VOICE_DEMOS.length)];
-              transcriptEl.textContent = `（マイク許可なしのためデモ会話を使用）${capturedText}`;
+              capturedText = demos[Math.floor(Math.random() * demos.length)];
+              transcriptEl.textContent = `${u.voiceNoMicPrefix}${capturedText}`;
             }
           };
           recognitionInstance.start();
         } catch (e) {
-          capturedText = VOICE_DEMOS[0];
+          capturedText = demos[0];
         }
       } else {
-        capturedText = VOICE_DEMOS[Math.floor(Math.random() * VOICE_DEMOS.length)];
-        transcriptEl.textContent = `（ブラウザ非対応のためデモ会話を使用）${capturedText}`;
+        capturedText = demos[Math.floor(Math.random() * demos.length)];
+        transcriptEl.textContent = `${u.voiceUnsuppPrefix}${capturedText}`;
       }
 
       voiceTimerId = setInterval(() => {
         left -= 1;
-        timerEl.textContent = `${Math.max(left, 0)}秒`;
+        timerEl.textContent = `${Math.max(left, 0)}${u.secSuffix}`;
         if (left <= 0) {
           stopVoiceSession();
-          const finalText = capturedText || VOICE_DEMOS[Math.floor(Math.random() * VOICE_DEMOS.length)];
+          const finalText = capturedText || demos[Math.floor(Math.random() * demos.length)];
           if (!capturedText) transcriptEl.textContent = finalText;
           renderVoiceTopic(finalText);
         }
@@ -1219,25 +1596,28 @@
 
     function runVoiceDemo() {
       stopVoiceSession();
-      const sample = VOICE_DEMOS[Math.floor(Math.random() * VOICE_DEMOS.length)];
-      document.getElementById("voice-timer").textContent = "完了！";
-      document.getElementById("voice-status").textContent = "✅ デモ会話から次のトークテーマを生成しました";
+      const u = t();
+      const demos = VOICE_DEMOS[currentLang];
+      const sample = demos[Math.floor(Math.random() * demos.length)];
+      document.getElementById("voice-timer").textContent = u.voiceDoneTimer;
+      document.getElementById("voice-status").textContent = u.voiceDemoDone;
       document.getElementById("voice-transcript").textContent = sample;
       renderVoiceTopic(sample);
     }
 
     function renderVoiceTopic(text) {
-      let matched = VOICE_TOPICS.find((t) => t.keywords.some((kw) => text.includes(kw)));
-      if (!matched) {
-        matched = {
-          mood: "軽やかフリートーク",
-          topic: "「さっきの話にちなんで、最近ちょっと気になっていることはありますか？」"
-        };
-      }
+      const u = t();
+      const lower = text.toLowerCase();
+      let matched = VOICE_TOPICS.find((item) =>
+        item.keywords.some((kw) => lower.includes(kw.toLowerCase()))
+      );
+      const mood = matched ? matched.mood[currentLang] : u.fallbackMood;
+      const topic = matched ? matched.topic[currentLang] : u.fallbackTopic;
+
       document.getElementById("voice-result").innerHTML = `
         <div class="result-box warm">
-          <span class="match-badge">${matched.mood}</span>
-          <div class="topic-quote">💡 次のトークテーマ：${matched.topic}</div>
+          <span class="match-badge">${mood}</span>
+          <div class="topic-quote">💡 ${u.nextTopicPrefix}：${topic}</div>
         </div>
       `;
     }
@@ -1248,7 +1628,7 @@
     function selectGameType(type, btnEl) {
       currentGameType = type;
       currentGameIndex = 0;
-      document.querySelectorAll("#view-game .pill-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#game-type-pills .pill-btn").forEach((b) => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       resetGameRound(true);
     }
@@ -1259,6 +1639,16 @@
       resetGameRound(true);
     }
 
+    function updateGameTimerLabel() {
+      const el = document.getElementById("game-timer");
+      if (!el) return;
+      if (gameSecondsLeft <= 0) {
+        el.textContent = t().timeUp;
+      } else {
+        el.textContent = `⏱️ ${gameSecondsLeft}s`;
+      }
+    }
+
     function resetGameRound(autoStart) {
       gamePickA = null;
       gamePickB = null;
@@ -1267,7 +1657,7 @@
         gameTimerId = null;
       }
       gameSecondsLeft = GAMES[currentGameType].duration;
-      document.getElementById("game-timer").textContent = `⏱️ ${gameSecondsLeft}s`;
+      updateGameTimerLabel();
       renderGameStage();
       if (autoStart) {
         startGameTimer();
@@ -1277,21 +1667,20 @@
     function startGameTimer() {
       if (gameTimerId) clearInterval(gameTimerId);
       gameSecondsLeft = GAMES[currentGameType].duration;
-      const timerEl = document.getElementById("game-timer");
-      timerEl.textContent = `⏱️ ${gameSecondsLeft}s`;
+      updateGameTimerLabel();
       gameTimerId = setInterval(() => {
         gameSecondsLeft -= 1;
-        timerEl.textContent = `⏱️ ${Math.max(gameSecondsLeft, 0)}s`;
+        updateGameTimerLabel();
         if (gameSecondsLeft <= 0) {
           clearInterval(gameTimerId);
           gameTimerId = null;
-          timerEl.textContent = "⏰ タイムアップ！";
         }
       }, 1000);
     }
 
     function renderGameStage() {
       const item = GAMES[currentGameType].items[currentGameIndex];
+      const u = t();
       const stage = document.getElementById("game-stage");
 
       let extraNote = "";
@@ -1301,36 +1690,36 @@
           const bOk = gamePickB === item.answer;
           extraNote = `
             <div class="result-box">
-              <div style="font-weight:800;">結果：Aさん ${aOk ? "⭕ 正解！" : "💨"} ／ Bさん ${bOk ? "⭕ 正解！" : "💨"}</div>
-              <div style="font-size:0.9rem; margin-top:4px;">${item.explain}</div>
+              <div style="font-weight:800;">${u.quizResultLabel(aOk, bOk)}</div>
+              <div style="font-size:0.9rem; margin-top:4px;">${item.explain[currentLang]}</div>
             </div>
           `;
         } else {
           const same = gamePickA === gamePickB;
           extraNote = `
             <div class="result-box ${same ? "" : "warm"}">
-              <div style="font-weight:800;">${same ? "🎯 2人とも同じ選択！" : "🔀 2人の選択が分かれました！"}</div>
-              <div class="topic-quote">💬 ${item.follow}</div>
+              <div style="font-weight:800;">${same ? u.sameChoice : u.diffChoice}</div>
+              <div class="topic-quote">💬 ${item.follow[currentLang]}</div>
             </div>
           `;
         }
       }
 
       stage.innerHTML = `
-        <div style="font-weight:800; font-size:1.05rem; margin-bottom:12px;">${item.prompt}</div>
+        <div style="font-weight:800; font-size:1.05rem; margin-bottom:12px;">${item.prompt[currentLang]}</div>
         <div class="players-row" style="margin-bottom:0;">
           <div class="player-panel a">
-            <div class="player-header"><span class="player-tag">Aさん</span><span>${gamePickA ? "選択済み" : "タップ"}</span></div>
+            <div class="player-header"><span class="player-tag">${u.playerA}</span><span>${gamePickA ? u.picked : u.tapPrompt}</span></div>
             <div class="choices-grid">
-              <button type="button" class="choice-btn ${gamePickA === "a" ? "selected" : ""}" onclick="pickGame('A','a')">${item.a}</button>
-              <button type="button" class="choice-btn ${gamePickA === "b" ? "selected" : ""}" onclick="pickGame('A','b')">${item.b}</button>
+              <button type="button" class="choice-btn ${gamePickA === "a" ? "selected" : ""}" onclick="pickGame('A','a')">${item.a[currentLang]}</button>
+              <button type="button" class="choice-btn ${gamePickA === "b" ? "selected" : ""}" onclick="pickGame('A','b')">${item.b[currentLang]}</button>
             </div>
           </div>
           <div class="player-panel b">
-            <div class="player-header"><span class="player-tag">Bさん</span><span>${gamePickB ? "選択済み" : "タップ"}</span></div>
+            <div class="player-header"><span class="player-tag">${u.playerB}</span><span>${gamePickB ? u.picked : u.tapPrompt}</span></div>
             <div class="choices-grid">
-              <button type="button" class="choice-btn ${gamePickB === "a" ? "selected" : ""}" onclick="pickGame('B','a')">${item.a}</button>
-              <button type="button" class="choice-btn ${gamePickB === "b" ? "selected" : ""}" onclick="pickGame('B','b')">${item.b}</button>
+              <button type="button" class="choice-btn ${gamePickB === "a" ? "selected" : ""}" onclick="pickGame('B','a')">${item.a[currentLang]}</button>
+              <button type="button" class="choice-btn ${gamePickB === "b" ? "selected" : ""}" onclick="pickGame('B','b')">${item.b[currentLang]}</button>
             </div>
           </div>
         </div>
@@ -1345,31 +1734,35 @@
     }
 
     /* =========================
-       4. ふたりでタイプ診断（タイマーなし）
+       4. ふたりでタイプ診断
        ========================= */
     function initQuiz() {
       const wrap = document.getElementById("quiz-container");
+      const u = t();
       wrap.innerHTML = "";
 
       QUIZ_QUESTIONS.forEach((qObj, idx) => {
         const card = document.createElement("div");
         card.className = "card";
         card.style.marginBottom = "10px";
+        const selA = quizAnswersA[idx];
+        const selB = quizAnswersB[idx];
+
         card.innerHTML = `
-          <div style="font-weight:800; margin-bottom:10px;">${qObj.q}</div>
+          <div style="font-weight:800; margin-bottom:10px;">${qObj.q[currentLang]}</div>
           <div class="players-row" style="margin-bottom:0;">
             <div class="player-panel a" style="padding:10px; box-shadow:none;">
-              <div class="player-tag" style="margin-bottom:6px; display:inline-block;">Aさん</div>
+              <div class="player-tag" style="margin-bottom:6px; display:inline-block;">${u.playerA}</div>
               <div class="choices-grid">
-                <button type="button" id="qa-${idx}-A" class="choice-btn" onclick="pickQuiz(${idx},'A','A')">${qObj.optA}</button>
-                <button type="button" id="qa-${idx}-B" class="choice-btn" onclick="pickQuiz(${idx},'A','B')">${qObj.optB}</button>
+                <button type="button" id="qa-${idx}-A" class="choice-btn ${selA === "A" ? "selected" : ""}" onclick="pickQuiz(${idx},'A','A')">${qObj.optA[currentLang]}</button>
+                <button type="button" id="qa-${idx}-B" class="choice-btn ${selA === "B" ? "selected" : ""}" onclick="pickQuiz(${idx},'A','B')">${qObj.optB[currentLang]}</button>
               </div>
             </div>
             <div class="player-panel b" style="padding:10px; box-shadow:none;">
-              <div class="player-tag" style="margin-bottom:6px; display:inline-block;">Bさん</div>
+              <div class="player-tag" style="margin-bottom:6px; display:inline-block;">${u.playerB}</div>
               <div class="choices-grid">
-                <button type="button" id="qb-${idx}-A" class="choice-btn" onclick="pickQuiz(${idx},'B','A')">${qObj.optA}</button>
-                <button type="button" id="qb-${idx}-B" class="choice-btn" onclick="pickQuiz(${idx},'B','B')">${qObj.optB}</button>
+                <button type="button" id="qb-${idx}-A" class="choice-btn ${selB === "A" ? "selected" : ""}" onclick="pickQuiz(${idx},'B','A')">${qObj.optA[currentLang]}</button>
+                <button type="button" id="qb-${idx}-B" class="choice-btn ${selB === "B" ? "selected" : ""}" onclick="pickQuiz(${idx},'B','B')">${qObj.optB[currentLang]}</button>
               </div>
             </div>
           </div>
@@ -1389,42 +1782,58 @@
         document.getElementById(`qb-${qIndex}-B`).classList.toggle("selected", opt === "B");
       }
 
-      const allDone =
-        QUIZ_QUESTIONS.every((_, i) => quizAnswersA[i] && quizAnswersB[i]);
+      const allDone = QUIZ_QUESTIONS.every((_, i) => quizAnswersA[i] && quizAnswersB[i]);
       document.getElementById("btn-quiz-result").disabled = !allDone;
     }
 
     function showQuizResult() {
+      const u = t();
       let sameCount = 0;
       QUIZ_QUESTIONS.forEach((_, i) => {
         if (quizAnswersA[i] === quizAnswersB[i]) sameCount += 1;
       });
 
-      const aPlan = quizAnswersA[0] === "A" ? "しっかり計画派" : "ひらめき自由派";
-      const bPlan = quizAnswersB[0] === "A" ? "しっかり計画派" : "ひらめき自由派";
+      const aPlan = quizAnswersA[0] === "A" ? u.planA : u.freeA;
+      const bPlan = quizAnswersB[0] === "A" ? u.planA : u.freeA;
 
       let duoTitle = "";
       let duoComment = "";
 
-      if (sameCount === 4) {
-        duoTitle = "🌟 4問すべて完全一致！運命レベルのシンクロ！";
-        duoComment = "4つ全部が同じ選択！まるで最初から息が合っていたかのように、テンポよく会話が広がりそうです。";
-      } else if (sameCount === 3) {
-        duoTitle = "✨ 3問一致！心地よく通じ合う好相性！";
-        duoComment = "4つのうち3つが一致！基本の感覚が近く、1つだけ違うポイントについて聞き合うとさらに盛り上がります。";
-      } else if (sameCount === 2) {
-        duoTitle = "🌿 2問一致！バランス◎の自然体ペア！";
-        duoComment = "似たところと違うところが半分ずつ！お互いのテンポを大切にしながら楽しく話せる組み合わせです。";
+      if (currentLang === "ja") {
+        if (sameCount === 4) {
+          duoTitle = "🌟 4問すべて完全一致！運命レベルのシンクロ！";
+          duoComment = "4つ全部が同じ選択！まるで最初から息が合っていたかのように、テンポよく会話が広がりそうです。";
+        } else if (sameCount === 3) {
+          duoTitle = "✨ 3問一致！心地よく通じ合う好相性！";
+          duoComment = "4つのうち3つが一致！基本の感覚が近く、1つだけ違うポイントについて聞き合うとさらに盛り上がります。";
+        } else if (sameCount === 2) {
+          duoTitle = "🌿 2問一致！バランス◎の自然体ペア！";
+          duoComment = "似たところと違うところが半分ずつ！お互いのテンポを大切にしながら楽しく話せる組み合わせです。";
+        } else {
+          duoTitle = "🌈 凸凹ナイスコンビ！新しい発見がいっぱい！";
+          duoComment = "違うタイプだからこそ、「なんでそっちを選んだの？」と聞き合うことで新鮮な面白さが生まれます。";
+        }
       } else {
-        duoTitle = "🌈 凸凹ナイスコンビ！新しい発見がいっぱい！";
-        duoComment = "違うタイプだからこそ、「なんでそっちを選んだの？」と聞き合うことで新鮮な面白さが生まれます。";
+        if (sameCount === 4) {
+          duoTitle = "🌟 4/4 Full Sync!";
+          duoComment = "You matched on every single question—easy rhythm right out of the gate.";
+        } else if (sameCount === 3) {
+          duoTitle = "✨ 3/4 Strong Wavelength!";
+          duoComment = "Three out of four match! Ask about the one difference for a fun twist.";
+        } else if (sameCount === 2) {
+          duoTitle = "🌿 2/4 Balanced Duo!";
+          duoComment = "Half shared, half different—a comfortable, natural balance to chat.";
+        } else {
+          duoTitle = "🌈 Fun Contrast Pair!";
+          duoComment = "Different styles make great conversation starters—ask why each choice fits you!";
+        }
       }
 
       document.getElementById("quiz-result").innerHTML = `
         <div class="result-box">
-          <span class="match-badge">一致 ${sameCount}/${QUIZ_QUESTIONS.length} 問</span>
+          <span class="match-badge">${u.matchBadge(sameCount, QUIZ_QUESTIONS.length)}</span>
           <div style="font-weight:800; font-size:1.08rem; margin-bottom:4px;">${duoTitle}</div>
-          <div style="font-size:0.9rem;">Aさん：${aPlan} ／ Bさん：${bPlan}</div>
+          <div style="font-size:0.9rem;">${u.duoLine(aPlan, bPlan)}</div>
           <div class="topic-quote">💬 ${duoComment}</div>
         </div>
       `;
@@ -1447,13 +1856,16 @@
     }
 
     function drawRescueTopic() {
-      const idx = Math.floor(Math.random() * RESCUE_TOPICS.length);
-      document.getElementById("rescue-text").textContent = RESCUE_TOPICS[idx];
+      const pool = RESCUE_TOPICS[currentLang];
+      const idx = Math.floor(Math.random() * pool.length);
+      document.getElementById("rescue-text").textContent = pool[idx];
     }
 
     /* 初期描画 */
+    applyStaticTranslations();
     initCommon();
     renderGameStage();
+    updateGameTimerLabel();
     initQuiz();
   </script>
 </body>
