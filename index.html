@@ -805,8 +805,6 @@
         voiceDoneTimer: "完了！",
         voiceDemoDone: "✅ デモ会話から次のトークテーマを生成しました",
         nextTopicPrefix: "次のトークテーマ",
-        fallbackMood: "軽やかフリートーク",
-        fallbackTopic: "「さっきの話にちなんで、最近ちょっと気になっていることはありますか？」",
         gameTitle: "⚡ ミニゲーム",
         gameDesc: "画面を開いたりお題を変えたりすると、タイマーが自動でスタートします！",
         gtypeChoice: "究極の二択（30秒）",
@@ -881,8 +879,6 @@
         voiceDoneTimer: "Done!",
         voiceDemoDone: "✅ Generated a follow-up topic from demo chat",
         nextTopicPrefix: "Next topic",
-        fallbackMood: "Light Free Talk",
-        fallbackTopic: "\"Building on what you just shared, what's something small you're looking forward to lately?\"",
         gameTitle: "⚡ Mini Games",
         gameDesc: "The countdown starts automatically when you open or switch prompts!",
         gtypeChoice: "Would You Rather (30s)",
@@ -1081,43 +1077,126 @@
       }
     };
 
-    const VOICE_TOPICS = [
+    /* =========================
+       音声話題生成ルール（複数話題＆キーワード反映＆直前重複回避）
+       ========================= */
+    const VOICE_TOPIC_RULES = [
       {
-        keywords: ["学校", "授業", "テスト", "部活", "先生", "課題", "school", "class", "test", "club"],
+        id: "school",
+        keywords: ["学校", "授業", "テスト", "部活", "先生", "課題", "宿題", "クラス", "school", "class", "test", "club", "homework"],
         mood: { ja: "学園・日常トーク", en: "School & Daily Life" },
-        topic: {
-          ja: "「今の時期、一番楽しみなイベントやちょっとした息抜きは何ですか？」",
-          en: "\"What's a small break or upcoming event you're looking forward to right now?\""
+        prompts: {
+          ja: [
+            "「今の時期、一番楽しみなイベントやちょっとした息抜きは何ですか？」",
+            "「学校や勉強の合間に、ついやってしまう気分転換はありますか？」",
+            "「一番好きな教科や行事、あるいは印象に残っている出来事は？」"
+          ],
+          en: [
+            "\"What's a small break or upcoming event you're looking forward to right now?\"",
+            "\"What's your go-to way to reset between classes or study sessions?\"",
+            "\"What's a favorite class, event, or memorable moment from school?\""
+          ]
         }
       },
       {
-        keywords: ["旅行", "駅", "電車", "バス", "どこ", "行く", "休み", "trip", "travel", "train", "go"],
+        id: "travel",
+        keywords: ["旅行", "駅", "電車", "バス", "どこ", "行く", "休み", "海", "山", "街", "旅", "trip", "travel", "train", "bus", "go", "vacation"],
         mood: { ja: "おでかけ・旅トーク", en: "Outings & Travel" },
-        topic: {
-          ja: "「日帰りでふらっと行くなら、海・山・街のどこが一番気になりますか？」",
-          en: "\"For a spontaneous day trip, would you lean toward the coast, mountains, or town?\""
+        prompts: {
+          ja: [
+            "「日帰りでふらっと行くなら、海・山・街のどこが一番気になりますか？」",
+            "「旅先で一番ワクワクするのは、景色・グルメ・お土産のどれですか？」",
+            "「今までで行ってよかった場所や、これから行ってみたい場所はありますか？」"
+          ],
+          en: [
+            "\"For a spontaneous day trip, would you lean toward the coast, mountains, or town?\"",
+            "\"What excites you most on a trip: scenery, local food, or souvenirs?\"",
+            "\"Where's a favorite place you've visited—or one high on your wishlist?\""
+          ]
         }
       },
       {
-        keywords: ["食べ", "ご飯", "ランチ", "飲み", "好き", "おいしい", "甘い", "food", "eat", "lunch", "coffee", "sweet"],
+        id: "food",
+        keywords: ["食べ", "ご飯", "ランチ", "飲み", "好き", "おいしい", "甘い", "カフェ", "ラーメン", "パン", "コーヒー", "food", "eat", "lunch", "coffee", "sweet", "cafe", "ramen", "drink"],
         mood: { ja: "グルメ・好みトーク", en: "Food & Taste" },
-        topic: {
-          ja: "「コンビニや自販機で見つけるとつい買ってしまう定番アイテムはありますか？」",
-          en: "\"What's a convenience store or drink staple you always end up grabbing?\""
+        prompts: {
+          ja: [
+            "「コンビニや自販機で見つけるとつい買ってしまう定番アイテムはありますか？」",
+            "「甘いものと辛いもの・しょっぱいもの、今はどっちの気分ですか？」",
+            "「最近食べて『これおいしかった！』と印象に残っているものは？」"
+          ],
+          en: [
+            "\"What's a convenience store or drink staple you always end up grabbing?\"",
+            "\"In the mood for something sweet or savory right now?\"",
+            "\"What's something delicious you've had recently that stood out?\""
+          ]
+        }
+      },
+      {
+        id: "media",
+        keywords: ["映画", "アニメ", "漫画", "音楽", "曲", "歌", "ゲーム", "動画", "YouTube", "本", "推し", "movie", "anime", "manga", "music", "song", "game", "video", "book"],
+        mood: { ja: "エンタメ・推しトーク", en: "Media & Favorites" },
+        prompts: {
+          ja: [
+            "「最近ハマっている作品や、何度も見たり聴いたりしてしまうものはありますか？」",
+            "「誰かに1つだけおすすめするとしたら、どんな作品や曲を挙げますか？」",
+            "「休日にじっくり観たい派？それともスキマ時間にサクッと楽しむ派？」"
+          ],
+          en: [
+            "\"Any title or song you've been replaying or getting into lately?\"",
+            "\"If you could recommend just one favorite right now, what would it be?\"",
+            "\"Do you prefer bingeing long stories or quick clips between tasks?\""
+          ]
+        }
+      },
+      {
+        id: "weather_mood",
+        keywords: ["寒い", "暑い", "天気", "雨", "晴れ", "眠い", "疲れた", "元気", "朝", "夜", "cold", "hot", "weather", "rain", "sunny", "tired", "sleepy", "morning", "night"],
+        mood: { ja: "季節・コンディション", en: "Weather & Vibe" },
+        prompts: {
+          ja: [
+            "「今日の気温や天気にちなんで、こういう日にやりたくなることはありますか？」",
+            "「あなたは朝型ですか？それとも夜の方が調子が出やすいですか？」",
+            "「ちょっと疲れたときやリフレッシュしたいとき、まず何をしますか？」"
+          ],
+          en: [
+            "\"With today's weather in mind, what do you like doing on days like this?\"",
+            "\"Are you more of a morning person or do you hit your stride later in the day?\"",
+            "\"When you want a quick recharge, what's your first go-to?\""
+          ]
         }
       }
     ];
+
+    const VOICE_FALLBACK_PROMPTS = {
+      ja: [
+        { id: "fb1", mood: "軽やかフリートーク", text: "「さっきの話にちなんで、最近ちょっと気になっていることはありますか？」" },
+        { id: "fb2", mood: "ちょっとした近況", text: "「今週あった出来事で、一番『おっ』と思ったことや楽しかったことは？」" },
+        { id: "fb3", mood: "次の深掘り質問", text: "「その話、もうちょっと詳しく聞いてもいいですか？きっかけは何でした？」" },
+        { id: "fb4", mood: "気分スイッチ", text: "「今の気分を一言で表すとしたら、どんな感じですか？」" }
+      ],
+      en: [
+        { id: "fb1", mood: "Light Free Talk", text: "\"Building on what you just shared, what's something small you're curious about lately?\"" },
+        { id: "fb2", mood: "Recent Highlight", text: "\"What's one moment from this week that stood out or made you smile?\"" },
+        { id: "fb3", mood: "Follow-Up Spark", text: "\"I'd love to hear more about that—how did you get into it?\"" },
+        { id: "fb4", mood: "Mood Check", text: "\"If you had to sum up your vibe today in a few words, what would it be?\"" }
+      ]
+    };
 
     const VOICE_DEMOS = {
       ja: [
         "「最近さ、休みの日にふらっとカフェとか行く？」「行く行く！甘いものつい頼んじゃうんだよね」",
         "「次の連休どこか行きたい場所ある？」「日帰りでもいいから自然とか景色がきれいなところ行きたいな」",
-        "「テストとか課題終わったあとの解放感すごいよね」「わかる、一気に好きな動画とか見たくなる」"
+        "「テストとか課題終わったあとの解放感すごいよね」「わかる、一気に好きな動画とか見たくなる」",
+        "「最近観た映画とか聴いてる音楽ある？」「アニメの主題歌ずっとループしてるかも」",
+        "「今日ちょっと寒いよね〜」「あったかい飲み物ないと動けない感じする」"
       ],
       en: [
         "\"Do you ever stop by a cafe on days off?\" \"Yes! I always end up ordering something sweet.\"",
         "\"Any places you'd love to visit on a break?\" \"Even a day trip somewhere scenic sounds great.\"",
-        "\"Finishing big assignments feels so good.\" \"Totally—I want to catch up on shows right away.\""
+        "\"Finishing big assignments feels so good.\" \"Totally—I want to catch up on shows right away.\"",
+        "\"Listening to any good music or watching a show lately?\" \"Been replaying a soundtrack all week.\"",
+        "\"Pretty chilly out today, right?\" \"Definitely feels like a warm drink kind of day.\""
       ]
     };
 
@@ -1269,6 +1348,8 @@
     let voiceDuration = 10;
     let voiceTimerId = null;
     let recognitionInstance = null;
+    let lastVoiceTopicKey = "";
+    let lastTranscriptText = "";
 
     let currentGameType = "choice";
     let currentGameIndex = 0;
@@ -1296,6 +1377,9 @@
       renderGameStage();
       updateGameTimerLabel();
       initQuiz();
+      if (lastTranscriptText) {
+        renderVoiceTopic(lastTranscriptText);
+      }
       if (document.getElementById("rescue-modal").classList.contains("open")) {
         drawRescueTopic();
       }
@@ -1335,7 +1419,9 @@
       document.getElementById("btn-voice-start").textContent = u.voiceStart;
       document.getElementById("btn-voice-demo").textContent = u.voiceDemo;
       document.getElementById("voice-status").textContent = u.voiceIdle;
-      document.getElementById("voice-transcript").textContent = u.voiceTranscriptPlaceholder;
+      if (!lastTranscriptText) {
+        document.getElementById("voice-transcript").textContent = u.voiceTranscriptPlaceholder;
+      }
 
       document.getElementById("game-title").textContent = u.gameTitle;
       document.getElementById("game-desc").textContent = u.gameDesc;
@@ -1524,6 +1610,28 @@
       document.getElementById("voice-timer").textContent = `${sec}${t().secSuffix}`;
     }
 
+    function pickNonRepeating(list, keyPrefix) {
+      if (!Array.isArray(list) || list.length === 0) return "";
+      if (list.length === 1) return list[0];
+      const candidates = list.filter((_, idx) => `${keyPrefix}#${idx}` !== lastVoiceTopicKey);
+      const pool = candidates.length > 0 ? candidates : list;
+      const pickedIdxInPool = Math.floor(Math.random() * pool.length);
+      const pickedText = pool[pickedIdxInPool];
+      const originalIdx = list.indexOf(pickedText);
+      lastVoiceTopicKey = `${keyPrefix}#${originalIdx}`;
+      return pickedText;
+    }
+
+    function extractHitKeyword(text, keywords) {
+      const lower = text.toLowerCase();
+      for (const kw of keywords) {
+        if (lower.includes(kw.toLowerCase())) {
+          return kw;
+        }
+      }
+      return "";
+    }
+
     function startVoiceSession() {
       stopVoiceSession();
       const u = t();
@@ -1564,7 +1672,7 @@
           };
           recognitionInstance.start();
         } catch (e) {
-          capturedText = demos[0];
+          capturedText = demos[Math.floor(Math.random() * demos.length)];
         }
       } else {
         capturedText = demos[Math.floor(Math.random() * demos.length)];
@@ -1598,7 +1706,10 @@
       stopVoiceSession();
       const u = t();
       const demos = VOICE_DEMOS[currentLang];
-      const sample = demos[Math.floor(Math.random() * demos.length)];
+      const candidates = demos.filter((d) => d !== lastTranscriptText);
+      const pool = candidates.length > 0 ? candidates : demos;
+      const sample = pool[Math.floor(Math.random() * pool.length)];
+
       document.getElementById("voice-timer").textContent = u.voiceDoneTimer;
       document.getElementById("voice-status").textContent = u.voiceDemoDone;
       document.getElementById("voice-transcript").textContent = sample;
@@ -1606,17 +1717,43 @@
     }
 
     function renderVoiceTopic(text) {
+      lastTranscriptText = text;
       const u = t();
       const lower = text.toLowerCase();
-      let matched = VOICE_TOPICS.find((item) =>
-        item.keywords.some((kw) => lower.includes(kw.toLowerCase()))
-      );
-      const mood = matched ? matched.mood[currentLang] : u.fallbackMood;
-      const topic = matched ? matched.topic[currentLang] : u.fallbackTopic;
+
+      const scored = VOICE_TOPIC_RULES.map((rule) => {
+        const hitKw = extractHitKeyword(text, rule.keywords);
+        const count = rule.keywords.reduce(
+          (acc, kw) => acc + (lower.includes(kw.toLowerCase()) ? 1 : 0),
+          0
+        );
+        return { rule, hitKw, count };
+      }).filter((entry) => entry.count > 0);
+
+      let mood = "";
+      let topic = "";
+      let keywordBadge = "";
+
+      if (scored.length > 0) {
+        scored.sort((a, b) => b.count - a.count);
+        const top = scored[0];
+        mood = top.rule.mood[currentLang];
+        topic = pickNonRepeating(top.rule.prompts[currentLang], `${currentLang}:${top.rule.id}`);
+        if (top.hitKw) {
+          keywordBadge = currentLang === "ja"
+            ? ` ・ 反応ワード「${top.hitKw}」`
+            : ` · Keyword "${top.hitKw}"`;
+        }
+      } else {
+        const fbPool = VOICE_FALLBACK_PROMPTS[currentLang];
+        const picked = pickNonRepeating(fbPool, `${currentLang}:fallback`);
+        mood = picked.mood;
+        topic = picked.text;
+      }
 
       document.getElementById("voice-result").innerHTML = `
         <div class="result-box warm">
-          <span class="match-badge">${mood}</span>
+          <span class="match-badge">${mood}${keywordBadge}</span>
           <div class="topic-quote">💡 ${u.nextTopicPrefix}：${topic}</div>
         </div>
       `;
